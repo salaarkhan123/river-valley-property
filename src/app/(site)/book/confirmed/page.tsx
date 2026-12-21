@@ -14,7 +14,7 @@ async function Reference({ searchParams }: { searchParams: PageProps<"/book/conf
   if (!ref) return null;
   return (
     <p className="mt-6 inline-block rounded-lg bg-river-50 px-4 py-2 text-sm">
-      Your reference: <span className="font-mono font-semibold text-river-900">{ref}</span>
+      Your reference: <span className="font-mono font-semibold text-ink">{ref}</span>
     </p>
   );
 }
@@ -34,7 +34,7 @@ export default function ConfirmedPage(props: PageProps<"/book/confirmed">) {
           />
         </svg>
       </div>
-      <h1 className="mt-6 font-serif text-3xl tracking-tight text-river-900">
+      <h1 className="mt-6 font-semibold text-3xl tracking-[-0.022em] text-ink">
         Booking received
       </h1>
       <p className="mt-3 text-muted">

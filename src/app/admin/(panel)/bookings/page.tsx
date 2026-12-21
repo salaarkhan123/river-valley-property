@@ -97,7 +97,7 @@ async function BookingList({ searchParams }: { searchParams: SearchParams }) {
 export default function BookingsPage(props: PageProps<"/admin/bookings">) {
   return (
     <div>
-      <h1 className="font-serif text-3xl tracking-tight text-river-900">Bookings</h1>
+      <h1 className="font-semibold text-3xl tracking-[-0.022em] text-ink">Bookings</h1>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-white" />}>
         <BookingList searchParams={props.searchParams} />
       </Suspense>

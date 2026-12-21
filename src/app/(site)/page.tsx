@@ -1,205 +1,139 @@
 import Link from "next/link";
+import motion from "@/components/motion.module.css";
 import { ServiceCard } from "@/components/ServiceCard";
-import { SERVICE_GROUPS, SERVICES } from "@/lib/services";
+import { Seasons } from "@/components/landing/Seasons";
+import { StageCarousel } from "@/components/landing/StageCarousel";
+import { TurnoverStory } from "@/components/landing/TurnoverStory";
+import { SERVICES } from "@/lib/services";
+
+const WRAP = "mx-auto max-w-[1080px] px-6";
+const H2 = `${motion.rise} text-center text-[clamp(32px,4vw,48px)] font-semibold leading-[1.08] tracking-[-0.022em]`;
+const SUB = `${motion.rise} mx-auto mt-3.5 max-w-[640px] text-center text-[21px] leading-[1.4] text-mute`;
+const PILL =
+  "inline-block rounded-pill bg-brand px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-brand-dark";
+const BAND = "py-[72px] md:py-[104px]";
+
+const PROMISES = ["Price confirmed before work starts", "One crew for every job", "Edmonton and area"];
 
 const STEPS = [
-  {
-    title: "Book online",
-    body: "Pick a service, a date and a time window. It takes about two minutes.",
-  },
-  {
-    title: "Get a confirmed price",
-    body: "We confirm the date and your price within one business day, before any work starts.",
-  },
-  {
-    title: "We show up and do it",
-    body: "An insured crew arrives in your window, finishes the job and sends photos.",
-  },
-];
-
-const BUSINESS_POINTS = [
-  {
-    title: "Rental turnovers in one call",
-    body: "Move-out haul-away, deep clean and exterior wash, scheduled together so units are ready to rent.",
-  },
-  {
-    title: "Recurring office and clinic cleaning",
-    body: "Evening crews with checklists and photo reports, and clinic-grade disinfection where it matters.",
-  },
-  {
-    title: "Grounds all year",
-    body: "Lawns and power washing in summer, snow clearing in winter, one invoice.",
-  },
+  "Pick a service, a date and a time window.",
+  "We confirm your price within one business day.",
+  "The crew arrives, finishes, and sends photos.",
 ];
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-river-900 text-sand-50">
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full opacity-30"
-          viewBox="0 0 1200 160"
-          preserveAspectRatio="none"
+      <section className={`${WRAP} pb-14 pt-[72px] text-center md:pt-[96px]`}>
+        <p className={`${motion.heroIn} mb-3.5 text-[19px] font-semibold text-brand`}>River Valley Property Co.</p>
+        <h1
+          className={`${motion.heroIn2} mx-auto max-w-[920px] text-[clamp(40px,6.4vw,80px)] font-semibold leading-[1.04] tracking-[-0.03em]`}
         >
-          <path
-            d="M0 110 C 200 60, 380 150, 600 100 S 1000 50, 1200 95"
-            stroke="var(--color-river-600)"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M0 135 C 240 95, 420 165, 640 125 S 1020 85, 1200 120"
-            stroke="var(--color-amber-600)"
-            strokeWidth="1.5"
-            fill="none"
-          />
-        </svg>
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.4fr_1fr] md:py-28">
-          <div>
-            <p className="text-sm font-medium uppercase tracking-[0.16em] text-river-100/80">
-              Edmonton · St. Albert · Sherwood Park
-            </p>
-            <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight md:text-6xl">
-              Hauling, cleaning and outdoor work, handled by one crew.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-river-100">
-              Junk removal, moving help, cleaning, power washing, lawns,
-              windows and gutters, snow and holiday lights. Book online and get
-              a confirmed price before we start.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/book"
-                className="btn-primary !bg-sand-50 !text-river-900 hover:!bg-white"
-              >
-                Book a job
-              </Link>
-              <Link
-                href="/services"
-                className="btn-secondary !border-river-600 !bg-transparent !text-sand-50 hover:!border-sand-100"
-              >
-                See all services
-              </Link>
-            </div>
-          </div>
-          <div className="self-end rounded-2xl border border-river-700 bg-river-950/40 p-6">
-            <p className="text-sm font-semibold text-sand-100">
-              Popular right now
-            </p>
-            <ul className="mt-4 divide-y divide-river-800">
-              {SERVICES.filter((s) =>
-                ["junk-removal", "move-out-cleaning", "moving-help", "office-cleaning"].includes(s.slug),
-              ).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    href={`/book?service=${s.slug}`}
-                    className="flex items-center justify-between py-3 text-sm text-river-100 transition-colors hover:text-white"
-                  >
-                    <span>{s.name}</span>
-                    <span className="font-semibold text-sand-100">
-                      {s.priceFrom}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="font-serif text-3xl tracking-tight text-river-900">
-              Services
-            </h2>
-            <p className="mt-2 max-w-xl text-muted">
-              Ten services, one booking system and one crew you get to know.
-            </p>
-          </div>
-          <Link href="/services" className="text-sm font-semibold text-river-800 hover:underline">
-            Compare all services →
+          Hauling, cleaning and outdoor work. One crew.
+        </h1>
+        <p
+          className={`${motion.heroIn3} mx-auto mt-[22px] max-w-[640px] text-[clamp(19px,2vw,24px)] leading-[1.35] text-mute`}
+        >
+          Junk removal, moving help, cleaning, power washing, lawns, windows, snow and holiday lights across Edmonton.
+        </p>
+        <div className={`${motion.heroIn3} mt-[30px] flex flex-wrap items-center justify-center gap-x-7 gap-y-3`}>
+          <Link href="/book" className={PILL}>
+            Book a job
+          </Link>
+          <Link href="/services" className="link-more py-3 text-[19px]">
+            See every service ›
           </Link>
         </div>
-        <div className="mt-10 space-y-10">
-          {SERVICE_GROUPS.map((group) => (
-            <div key={group}>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                {group}
-              </h3>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {SERVICES.filter((s) => s.group === group).map((s) => (
-                  <ServiceCard key={s.slug} service={s} />
-                ))}
-              </div>
-            </div>
+        <ul className="mx-auto mt-6 flex max-w-[760px] flex-col items-center gap-y-1 text-[15px] text-mute sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2">
+          {PROMISES.map((promise, i) => (
+            <li key={promise}>
+              {i > 0 ? (
+                <span aria-hidden="true" className="mr-2 hidden sm:inline">
+                  ·
+                </span>
+              ) : null}
+              {promise}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Businesses */}
-      <section id="businesses" className="border-y border-line bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="font-serif text-3xl tracking-tight text-river-900">
-              For property managers, offices and clinics
-            </h2>
-            <p className="mt-4 leading-relaxed text-muted">
-              Most companies make you call three vendors for one turnover. We
-              haul, clean and wash on one schedule and send one invoice, with
-              proof of insurance and WCB coverage ready when you need it.
-            </p>
-            <Link href="/book?service=office-cleaning" className="btn-primary mt-6">
-              Request a business quote
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-            {BUSINESS_POINTS.map((p) => (
-              <div key={p.title} className="rounded-xl border border-line bg-sand-50 p-5">
-                <h3 className="font-semibold text-ink">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-              </div>
+      <StageCarousel />
+
+      {/* Services */}
+      <section id="services" className={`bg-band ${BAND}`}>
+        <div className={WRAP}>
+          <h2 className={H2}>Ten services. One booking.</h2>
+          <p className={SUB}>Book any of them online in about two minutes, and see your price before we start.</p>
+          <div className={`${motion.rise} mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+            {SERVICES.map((s) => (
+              <ServiceCard key={s.slug} service={s} />
             ))}
           </div>
         </div>
       </section>
 
+      <TurnoverStory />
+
+      <Seasons />
+
       {/* How it works */}
-      <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="font-serif text-3xl tracking-tight text-river-900">
-          How it works
-        </h2>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="relative rounded-xl border border-line bg-white p-6">
-              <span className="font-serif text-4xl text-river-600/40">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-3 font-semibold text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
+      <section id="how" className={`bg-band ${BAND} scroll-mt-12`}>
+        <div className={WRAP}>
+          <h2 className={H2}>Booked in two minutes.</h2>
+          <ol className={`${motion.rise} mt-12 grid gap-5 md:grid-cols-3`}>
+            {STEPS.map((step, i) => (
+              <li key={step} className="flex items-start gap-4 rounded-tile bg-page p-7 md:flex-col md:gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-brand text-[19px] font-semibold text-white"
+                >
+                  {i + 1}
+                </span>
+                <span className="text-[21px] font-semibold leading-[1.25] tracking-[-0.01em]">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-river-800 px-8 py-10 text-sand-50 md:flex-row md:items-center">
-          <div>
-            <h2 className="font-serif text-2xl tracking-tight">
-              Have a job in mind?
-            </h2>
-            <p className="mt-1 text-river-100">
-              Book now and we&apos;ll confirm your price within one business day.
-            </p>
+      {/* Business band */}
+      <section className="bg-forest py-[72px] text-white md:py-28">
+        <div className={WRAP}>
+          <h2 className={H2}>Built for property managers and offices.</h2>
+          <p className={`${SUB} !text-[#b9d3c4]`}>
+            Recurring office and clinic cleaning, rental turnovers and grounds care on one schedule and one invoice.
+          </p>
+          <div className={`${motion.rise} mt-12 grid gap-5 md:grid-cols-3`}>
+            {[
+              ["Turnovers", "Haul, clean and wash scheduled together so units are ready to list."],
+              ["Offices and clinics", "Evening crews with checklists, photo reports and clinic-grade disinfection."],
+              ["Grounds", "Lawns and washing in summer, snow clearing in winter."],
+            ].map(([title, text]) => (
+              <div key={title} className="rounded-tile bg-white/[0.08] p-7">
+                <h3 className="text-[21px] font-semibold tracking-[-0.01em]">{title}</h3>
+                <p className="mt-2 leading-[1.45] text-[#b9d3c4]">{text}</p>
+              </div>
+            ))}
           </div>
-          <Link href="/book" className="btn-primary !bg-sand-50 !text-river-900 hover:!bg-white">
+          <p className={`${motion.rise} mt-10 text-center`}>
+            <Link href="/book?service=office-cleaning" className="text-[19px] text-mint hover:text-white">
+              Request a business quote ›
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className={`${WRAP} py-20 text-center md:py-[120px]`}>
+        <h2 className={H2}>Have a job in mind?</h2>
+        <p className={SUB}>Book now and we&apos;ll confirm your price within one business day.</p>
+        <p className={`${motion.rise} mt-[30px]`}>
+          <Link href="/book" className={PILL}>
             Book a job
           </Link>
-        </div>
+        </p>
       </section>
     </>
   );

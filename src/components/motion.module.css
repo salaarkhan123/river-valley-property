@@ -1,0 +1,105 @@
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0.9);
+    border-radius: 56px;
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-60px);
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll-driven, so nothing is hidden in browsers without support or for
+   people who ask for reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+
+    .grow {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .sweep {
+      transform-origin: left center;
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* Plays once on load for the hero, in every browser. */
+@media (prefers-reduced-motion: no-preference) {
+  .heroIn {
+    animation: heroIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .heroIn2 {
+    animation: heroIn 700ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .heroIn3 {
+    animation: heroIn 700ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.track {
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.stage :focus-visible {
+  outline-color: var(--color-accent);
+}

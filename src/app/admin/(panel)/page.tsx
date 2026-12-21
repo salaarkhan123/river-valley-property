@@ -74,7 +74,7 @@ async function Overview() {
         {stats.map((s) => (
           <div key={s.label} className="rounded-xl border border-line bg-white p-5">
             <dt className="text-sm text-muted">{s.label}</dt>
-            <dd className="mt-2 text-2xl font-semibold text-river-900">{s.value}</dd>
+            <dd className="mt-2 text-2xl font-semibold text-ink">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -100,7 +100,7 @@ async function Overview() {
 export default function AdminHome() {
   return (
     <div>
-      <h1 className="font-serif text-3xl tracking-tight text-river-900">Overview</h1>
+      <h1 className="font-semibold text-3xl tracking-[-0.022em] text-ink">Overview</h1>
       <div className="mt-8">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-white" />}>
           <Overview />

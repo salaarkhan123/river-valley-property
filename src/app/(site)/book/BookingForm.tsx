@@ -113,7 +113,7 @@ export function BookingForm() {
               className={`h-1.5 rounded-full ${i <= step ? "bg-river-700" : "bg-line"}`}
             />
             <p
-              className={`mt-2 text-xs font-medium ${i === step ? "text-river-900" : "text-muted"}`}
+              className={`mt-2 text-xs font-medium ${i === step ? "text-ink" : "text-muted"}`}
               aria-current={i === step ? "step" : undefined}
             >
               {i + 1}. {label}
@@ -132,7 +132,7 @@ export function BookingForm() {
 
       {/* Step 1: service */}
       <fieldset className={step === 0 ? "space-y-6" : "hidden"}>
-        <legend className="font-serif text-2xl text-river-900">
+        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
           What do you need done?
         </legend>
         <input type="hidden" name="serviceSlug" value={serviceSlug} />
@@ -154,10 +154,10 @@ export function BookingForm() {
                         setStepError("");
                       }}
                       aria-pressed={selected}
-                      className={`rounded-lg border p-4 text-left transition-colors ${
+                      className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
                         selected
-                          ? "border-river-700 bg-river-50 ring-1 ring-river-700"
-                          : "border-line bg-white hover:border-river-600"
+                          ? "border-brand bg-river-50 ring-2 ring-brand"
+                          : "border-rule bg-white hover:-translate-y-0.5 hover:border-brand/60"
                       }`}
                     >
                       <span className="flex items-center justify-between gap-2">
@@ -179,7 +179,7 @@ export function BookingForm() {
         {err("serviceSlug")}
 
         {service ? (
-          <div className="space-y-5 rounded-xl border border-line bg-white p-5">
+          <div className="space-y-5 rounded-tile bg-band p-6">
             <div>
               <label htmlFor="sizeOption" className="text-sm font-semibold">
                 {service.sizeLabel}
@@ -223,7 +223,7 @@ export function BookingForm() {
 
       {/* Step 2: when and where */}
       <fieldset className={step === 1 ? "space-y-5" : "hidden"}>
-        <legend className="font-serif text-2xl text-river-900">
+        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
           When and where?
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -319,7 +319,7 @@ export function BookingForm() {
 
       {/* Step 3: details */}
       <fieldset className={step === 2 ? "space-y-5" : "hidden"}>
-        <legend className="font-serif text-2xl text-river-900">
+        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
           How do we reach you?
         </legend>
         <div>

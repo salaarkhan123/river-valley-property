@@ -1,29 +1,22 @@
 import Link from "next/link";
 import { seasonLabel, type Service } from "@/lib/services";
+import { ServiceIcon } from "./ServiceIcon";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group flex h-full flex-col rounded-xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-river-600 hover:shadow-[0_8px_24px_-12px_rgb(22_59_45/0.35)]"
+      className="group flex h-full min-w-0 flex-col rounded-tile bg-page p-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.3)]"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold text-ink">{service.name}</h3>
-        <span className="shrink-0 rounded-full bg-river-50 px-2 py-0.5 text-[0.7rem] font-medium text-river-700">
-          {seasonLabel(service)}
-        </span>
-      </div>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-        {service.short}
-      </p>
-      <div className="mt-4 flex items-center justify-between text-sm">
-        <span className="font-semibold text-river-900">{service.priceFrom}</span>
-        <span
-          aria-hidden="true"
-          className="text-river-700 transition-transform group-hover:translate-x-0.5"
-        >
-          →
-        </span>
+      <ServiceIcon slug={service.slug} />
+      <h3 className="mt-5 text-[21px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">{service.name}</h3>
+      <p className="mt-2 flex-1 leading-[1.45] text-mute">{service.short}</p>
+      <div className="mt-5 flex items-end justify-between gap-3">
+        <div>
+          <p className="text-[15px] font-semibold text-ink">{service.priceFrom}</p>
+          <p className="text-[13px] text-mute">{seasonLabel(service)}</p>
+        </div>
+        <span className="text-[15px] text-brand transition-transform duration-300 group-hover:translate-x-1">Learn more ›</span>
       </div>
     </Link>
   );

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 export default function BookPage() {
   const phone = process.env.NEXT_PUBLIC_PHONE;
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:grid-cols-[1.6fr_1fr]">
+    <div className="mx-auto grid max-w-[1080px] gap-12 px-6 pb-24 pt-14 md:grid-cols-[1.6fr_1fr]">
       <div>
-        <h1 className="font-serif text-4xl tracking-tight text-river-900">
+        <h1 className="text-[clamp(36px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
           Book a job
         </h1>
-        <p className="mt-2 text-muted">
+        <p className="mt-3 text-[19px] text-muted">
           Takes about two minutes. Nothing is charged now.
         </p>
         <div className="mt-8">
@@ -24,7 +24,7 @@ export default function BookPage() {
           </Suspense>
         </div>
       </div>
-      <aside className="h-fit space-y-5 rounded-2xl border border-line bg-white p-6 text-sm">
+      <aside className="h-fit space-y-5 rounded-tile bg-band p-7 text-[15px] md:sticky md:top-20">
         <h2 className="font-semibold text-ink">What happens next</h2>
         <ol className="space-y-4 text-muted">
           <li>

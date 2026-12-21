@@ -45,7 +45,7 @@ async function CrewList() {
 export default function CrewsPage() {
   return (
     <div className="max-w-3xl">
-      <h1 className="font-serif text-3xl tracking-tight text-river-900">Crews</h1>
+      <h1 className="font-semibold text-3xl tracking-[-0.022em] text-ink">Crews</h1>
       <div className="mt-8 grid gap-8">
         <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-white" />}>
           <CrewList />

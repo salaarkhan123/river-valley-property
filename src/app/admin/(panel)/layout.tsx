@@ -28,14 +28,14 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-river-50 hover:text-river-900"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-river-50 hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/"
-            className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-river-50 hover:text-river-900"
+            className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-river-50 hover:text-ink"
           >
             View site
           </Link>
@@ -44,7 +44,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
           <button className="text-sm font-medium text-muted hover:text-ink">Sign out</button>
         </form>
       </aside>
-      <div className="flex-1 px-5 py-8 md:px-10">{children}</div>
+      <div className="flex-1 px-5 py-8 tabular-nums md:px-10">{children}</div>
     </div>
   );
 }

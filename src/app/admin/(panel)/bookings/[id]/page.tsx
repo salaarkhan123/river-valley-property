@@ -32,7 +32,7 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="font-serif text-3xl tracking-tight text-river-900">
+        <h1 className="font-semibold text-3xl tracking-[-0.022em] text-ink">
           <span className="font-mono">{booking.reference}</span>
         </h1>
         <StatusBadge status={booking.status} />

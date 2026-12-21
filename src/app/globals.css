@@ -1,63 +1,98 @@
 @import "tailwindcss";
 
+/* Design tokens. Apple-style neutrals with River Valley green. */
 @theme {
+  --color-page: #ffffff;
+  --color-band: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-rule: #e5e5ea;
+
+  --color-brand: #1f6b4f;
+  --color-brand-dark: #154d38;
+  --color-forest: #0f3324;
+  --color-stage: #0e1512;
+  --color-stage-panel: #151e1a;
+  --color-stage-mute: #a3b1a8;
+  --color-accent: #f2b544;
+  --color-mint: #7fdcae;
+
+  /* Older names still used by the admin screens */
   --color-river-950: #0f2a20;
   --color-river-900: #163b2d;
-  --color-river-800: #1f4d3a;
-  --color-river-700: #2a634b;
-  --color-river-600: #387a5d;
-  --color-river-100: #e3ece5;
-  --color-river-50: #f1f5f1;
+  --color-river-800: #1f6b4f;
+  --color-river-700: #26795a;
+  --color-river-600: #2f8a66;
+  --color-river-100: #e1efe8;
+  --color-river-50: #f0f7f3;
+  --color-sand-50: #ffffff;
+  --color-sand-100: #f5f5f7;
+  --color-sand-200: #e8e8ed;
+  --color-muted: #6e6e73;
+  --color-line: #e5e5ea;
+  --color-amber-600: #a86412;
+  --color-amber-50: #fdf3e2;
+  --color-danger: #b3261e;
+  --color-danger-50: #fcebea;
 
-  --color-sand-50: #fbf9f4;
-  --color-sand-100: #f5f1e7;
-  --color-sand-200: #e9e2d0;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Inter Variable", system-ui, "Helvetica Neue", sans-serif;
+  --font-serif: var(--font-sans);
 
-  --color-ink: #1b1f1d;
-  --color-muted: #5b625e;
-  --color-line: #dcdfd9;
-
-  --color-amber-600: #b8741f;
-  --color-amber-50: #fbf2e4;
-
-  --color-danger: #a83a2e;
-  --color-danger-50: #fbecea;
-
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    serif;
+  --radius-tile: 18px;
+  --radius-stage: 32px;
+  --radius-pill: 980px;
 }
 
-html {
-  color-scheme: light;
-}
+@layer base {
+  html {
+    color-scheme: light;
+  }
 
-body {
-  background: var(--color-sand-50);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-river-600);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .skip-link:focus {
+    left: 16px;
+    top: 16px;
+    z-index: 60;
+    background: var(--color-page);
+    padding: 8px 12px;
+  }
 }
 
 .input {
   width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  border: 1px solid #d2d2d7;
   background: white;
-  padding: 0.625rem 0.75rem;
-  font-size: 0.95rem;
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
   color: var(--color-ink);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 .input:focus {
   outline: none;
-  border-color: var(--color-river-600);
-  box-shadow: 0 0 0 3px rgb(56 122 93 / 0.15);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px rgb(31 107 79 / 0.14);
 }
 .input[aria-invalid="true"] {
   border-color: var(--color-danger);
@@ -68,16 +103,21 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.5rem;
-  background: var(--color-river-800);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
   color: white;
-  padding: 0.7rem 1.15rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: background 150ms ease;
+  padding: 0.72rem 1.4rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
 }
 .btn-primary:hover {
-  background: var(--color-river-900);
+  background: var(--color-brand-dark);
+}
+.btn-primary:active {
+  transform: scale(0.98);
 }
 .btn-primary:disabled {
   opacity: 0.6;
@@ -89,15 +129,24 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  border: 1px solid #d2d2d7;
   background: white;
   color: var(--color-ink);
-  padding: 0.7rem 1.15rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: border-color 150ms ease;
+  padding: 0.72rem 1.4rem;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: border-color 160ms ease;
 }
 .btn-secondary:hover {
-  border-color: var(--color-river-600);
+  border-color: var(--color-brand);
+}
+
+.link-more {
+  color: var(--color-brand);
+  font-weight: 400;
+}
+.link-more:hover {
+  color: var(--color-brand-dark);
+  text-decoration: underline;
 }

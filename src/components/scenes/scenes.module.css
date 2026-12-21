@@ -1,0 +1,597 @@
+/* Looping service scenes for the stage carousel. Every animated element sits
+   inside .scene; .paused stops all of them (inactive slide, pause button,
+   or reduced motion). */
+
+.scene * {
+  transform-box: fill-box;
+}
+
+.paused,
+.paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Junk removal (6s) ---------- */
+.truck {
+  animation: driveOff 6s cubic-bezier(0.55, 0, 0.45, 1) infinite;
+}
+@keyframes driveOff {
+  0%,
+  74% {
+    transform: translateX(0);
+  }
+  90% {
+    transform: translateX(640px);
+  }
+  90.01% {
+    transform: translateX(-640px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.box1 {
+  animation: drop1 6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+.box2 {
+  animation: drop2 6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+.box3 {
+  animation: drop3 6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+.box4 {
+  animation: drop4 6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+@keyframes drop1 {
+  0%,
+  4% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  14%,
+  89% {
+    transform: none;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes drop2 {
+  0%,
+  16% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  17% {
+    opacity: 1;
+  }
+  26%,
+  89% {
+    transform: none;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes drop3 {
+  0%,
+  28% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  29% {
+    opacity: 1;
+  }
+  38%,
+  89% {
+    transform: none;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes drop4 {
+  0%,
+  40% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  41% {
+    opacity: 1;
+  }
+  50%,
+  89% {
+    transform: none;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+.loadFill {
+  transform-origin: left center;
+  animation: loadFill 6s ease-out infinite;
+}
+@keyframes loadFill {
+  0%,
+  4% {
+    transform: scaleX(0);
+  }
+  14% {
+    transform: scaleX(0.25);
+  }
+  26% {
+    transform: scaleX(0.5);
+  }
+  38% {
+    transform: scaleX(0.75);
+  }
+  50%,
+  88% {
+    transform: scaleX(1);
+  }
+  96%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+.wheel {
+  transform-origin: center;
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  0%,
+  74% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1080deg);
+  }
+}
+
+/* ---------- Cleaning (5s) ---------- */
+.grime {
+  transform-origin: right center;
+  animation: wipe 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes wipe {
+  0%,
+  10% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  55%,
+  86% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  87% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  88% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.squeegee {
+  animation: squeegee 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes squeegee {
+  0%,
+  10% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  55% {
+    transform: translateX(268px);
+    opacity: 1;
+  }
+  62%,
+  92% {
+    transform: translateX(268px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+.sparkle {
+  transform-origin: center;
+  animation: sparkle 5s ease-out infinite;
+}
+@keyframes sparkle {
+  0%,
+  52% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+  70%,
+  84% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: scale(0) rotate(90deg);
+    opacity: 0;
+  }
+}
+.tick1 {
+  stroke-dasharray: 24;
+  animation: tick1 5s ease-out infinite;
+}
+.tick2 {
+  stroke-dasharray: 24;
+  animation: tick2 5s ease-out infinite;
+}
+.tick3 {
+  stroke-dasharray: 24;
+  animation: tick3 5s ease-out infinite;
+}
+@keyframes tick1 {
+  0%,
+  22% {
+    stroke-dashoffset: 24;
+  }
+  28%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 24;
+  }
+}
+@keyframes tick2 {
+  0%,
+  38% {
+    stroke-dashoffset: 24;
+  }
+  44%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 24;
+  }
+}
+@keyframes tick3 {
+  0%,
+  56% {
+    stroke-dashoffset: 24;
+  }
+  62%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 24;
+  }
+}
+
+/* ---------- Power washing (5s) ---------- */
+.cleanStrip {
+  transform-origin: left center;
+  animation: cleanStrip 5s linear infinite;
+}
+@keyframes cleanStrip {
+  0%,
+  6% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  78%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  96% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+.wand {
+  animation: wand 5s linear infinite;
+}
+@keyframes wand {
+  0%,
+  6% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  78% {
+    transform: translateX(360px);
+    opacity: 1;
+  }
+  84%,
+  94% {
+    transform: translateX(360px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+.spray {
+  transform-origin: top center;
+  animation: spray 0.18s ease-in-out infinite alternate;
+}
+@keyframes spray {
+  from {
+    transform: scaleY(0.92);
+    opacity: 0.55;
+  }
+  to {
+    transform: scaleY(1.06);
+    opacity: 0.9;
+  }
+}
+.droplet {
+  animation: droplet 0.7s ease-in infinite;
+}
+@keyframes droplet {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(var(--dx, 12px), 26px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Lawn (6s) ---------- */
+.row1,
+.row3 {
+  transform-origin: left center;
+}
+.row2,
+.row4 {
+  transform-origin: right center;
+}
+.row1 {
+  animation: row1 6s linear infinite;
+}
+.row2 {
+  animation: row2 6s linear infinite;
+}
+.row3 {
+  animation: row3 6s linear infinite;
+}
+.row4 {
+  animation: row4 6s linear infinite;
+}
+@keyframes row1 {
+  0%,
+  2% {
+    transform: scaleX(0);
+  }
+  22%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes row2 {
+  0%,
+  22% {
+    transform: scaleX(0);
+  }
+  42%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes row3 {
+  0%,
+  42% {
+    transform: scaleX(0);
+  }
+  62%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes row4 {
+  0%,
+  62% {
+    transform: scaleX(0);
+  }
+  82%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.mower {
+  animation: mower 6s linear infinite;
+}
+@keyframes mower {
+  0%,
+  2% {
+    transform: translate(0, 0) scaleX(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(360px, 0) scaleX(1);
+  }
+  22.01% {
+    transform: translate(360px, 56px) scaleX(-1);
+  }
+  42% {
+    transform: translate(0, 56px) scaleX(-1);
+  }
+  42.01% {
+    transform: translate(0, 112px) scaleX(1);
+  }
+  62% {
+    transform: translate(360px, 112px) scaleX(1);
+  }
+  62.01% {
+    transform: translate(360px, 168px) scaleX(-1);
+  }
+  82% {
+    transform: translate(0, 168px) scaleX(-1);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    transform: translate(0, 168px) scaleX(-1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Snow (6s) ---------- */
+.flake {
+  animation: flake 3.2s linear infinite;
+}
+@keyframes flake {
+  from {
+    transform: translate(0, -40px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  to {
+    transform: translate(var(--sway, 18px), 340px);
+    opacity: 0.95;
+  }
+}
+.cleared {
+  transform-origin: left center;
+  animation: cleared 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes cleared {
+  0%,
+  8% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70%,
+  88% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.plow {
+  animation: plow 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes plow {
+  0%,
+  8% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(372px);
+    opacity: 1;
+  }
+  76%,
+  94% {
+    transform: translateX(372px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Holiday lights (4.8s) ---------- */
+.bulb {
+  animation: bulb 4.8s ease-out infinite;
+}
+@keyframes bulb {
+  0% {
+    opacity: 0.12;
+  }
+  8% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+.windowGlow {
+  animation: windowGlow 4.8s ease-in-out infinite;
+}
+@keyframes windowGlow {
+  0%,
+  20% {
+    opacity: 0.25;
+  }
+  40%,
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}

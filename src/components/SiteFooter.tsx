@@ -1,51 +1,56 @@
 import Link from "next/link";
-import { SERVICES } from "@/lib/services";
-import { Logo } from "./Logo";
+import { SERVICE_GROUPS, SERVICES } from "@/lib/services";
 
-export function SiteFooter() {
-  const phone = process.env.NEXT_PUBLIC_PHONE;
-  const email = process.env.NEXT_PUBLIC_EMAIL;
+export function SiteFooter({ phone, email }: { phone?: string; email?: string }) {
   return (
-    <footer className="mt-auto border-t border-line bg-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.2fr_2fr]">
-        <div className="space-y-4">
-          <Logo />
-          <p className="max-w-xs text-sm text-muted">
-            One crew for hauling, cleaning and outdoor work across Edmonton, St.
-            Albert, Sherwood Park and Spruce Grove.
-          </p>
-          <div className="space-y-1 text-sm">
-            {phone ? (
-              <a
-                className="block font-semibold text-river-900"
-                href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-              >
-                {phone}
-              </a>
-            ) : null}
-            {email ? (
-              <a className="block text-muted hover:text-river-800" href={`mailto:${email}`}>
-                {email}
-              </a>
-            ) : null}
+    <footer className="mt-auto bg-band text-[13px] text-mute">
+      <div className="mx-auto max-w-[1080px] px-6 py-10">
+        <p className="border-b border-rule pb-4">
+          Prices on this site are starting points. Your price is confirmed before any work starts.
+        </p>
+        <div className="grid grid-cols-2 gap-8 py-8 md:grid-cols-5">
+          {SERVICE_GROUPS.map((group) => (
+            <div key={group}>
+              <h2 className="font-semibold text-ink">{group}</h2>
+              <ul className="mt-2.5 space-y-2">
+                {SERVICES.filter((s) => s.group === group).map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="hover:text-ink hover:underline">
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <h2 className="font-semibold text-ink">Contact</h2>
+            <ul className="mt-2.5 space-y-2">
+              {phone ? (
+                <li>
+                  <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hover:text-ink hover:underline">
+                    {phone}
+                  </a>
+                </li>
+              ) : null}
+              {email ? (
+                <li>
+                  <a href={`mailto:${email}`} className="hover:text-ink hover:underline">
+                    {email}
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <Link href="/book" className="hover:text-ink hover:underline">
+                  Book a job
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
-          {SERVICES.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="text-muted transition-colors hover:text-river-800"
-            >
-              {s.name}
-            </Link>
-          ))}
-        </div>
-      </div>
-      <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs text-muted">
+        <div className="flex flex-wrap justify-between gap-2 border-t border-rule pt-4">
           <span>River Valley Property Co. · Edmonton, Alberta</span>
-          <span>Licensed and insured</span>
+          <span>Edmonton · St. Albert · Sherwood Park · Spruce Grove</span>
         </div>
       </div>
     </footer>

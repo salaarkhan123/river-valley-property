@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import motion from "@/components/motion.module.css";
 import { seasonLabel, SERVICE_GROUPS, SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -10,18 +11,18 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <h1 className="font-serif text-4xl tracking-tight text-river-900">
-        Services and starting prices
+    <div className="mx-auto max-w-[1080px] px-6 pb-24 pt-[72px] md:pt-[96px]">
+      <h1 className={`${motion.heroIn} text-center text-[clamp(40px,6vw,72px)] font-semibold leading-[1.05] tracking-[-0.03em]`}>
+        Compare services.
       </h1>
-      <p className="mt-3 max-w-2xl text-muted">
-        Prices are starting points. We confirm your exact price before any work
-        starts.
+      <p className={`${motion.heroIn2} mx-auto mt-4 max-w-[620px] text-center text-[21px] leading-[1.4] text-mute`}>
+        Starting prices and seasons for everything we do. Your exact price is
+        confirmed before any work starts.
       </p>
 
-      <div className="mt-10 overflow-hidden rounded-xl border border-line bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-river-50 text-xs uppercase tracking-wider text-muted">
+      <div className={`${motion.heroIn3} mt-12 overflow-x-auto rounded-tile bg-page ring-1 ring-rule`}>
+        <table className="w-full min-w-[640px] text-left text-[15px]">
+          <thead className="text-[13px] text-mute">
             <tr>
               <th className="px-5 py-3 font-semibold">Service</th>
               <th className="hidden px-5 py-3 font-semibold md:table-cell">
@@ -34,7 +35,7 @@ export default function ServicesPage() {
           </thead>
           {SERVICE_GROUPS.map((group) => (
             <tbody key={group} className="divide-y divide-line border-t border-line">
-              <tr className="bg-sand-50">
+              <tr className="bg-band">
                 <td
                   colSpan={5}
                   className="px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted"
@@ -56,13 +57,13 @@ export default function ServicesPage() {
                     {seasonLabel(s)}
                   </td>
                   <td className="px-5 py-4">
-                    <span className="font-semibold text-river-900">{s.priceFrom}</span>
+                    <span className="font-semibold text-ink">{s.priceFrom}</span>
                     <span className="block text-xs text-muted">{s.priceNote}</span>
                   </td>
                   <td className="px-5 py-4 text-right">
                     <Link
                       href={`/book?service=${s.slug}`}
-                      className="whitespace-nowrap font-semibold text-river-800 hover:underline"
+                      className="link-more whitespace-nowrap"
                     >
                       Book
                     </Link>
