@@ -1,3 +1,4 @@
+import { MobileBookBar } from "@/components/MobileBookBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter phone={phone} email={email} />
+      <MobileBookBar phone={phone} />
     </>
   );
 }
