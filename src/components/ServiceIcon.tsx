@@ -1,6 +1,6 @@
 import type { ServiceSlug } from "@/lib/services";
 
-const BRAND = "#1f6b4f";
+const BRAND = "#1d4e89";
 
 const ICONS: Record<ServiceSlug, React.ReactNode> = {
   "junk-removal": (

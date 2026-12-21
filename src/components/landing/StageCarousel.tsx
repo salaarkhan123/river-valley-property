@@ -142,7 +142,7 @@ export function StageCarousel() {
               >
                 <div className="max-w-md">
                   <p className="text-[15px] font-semibold text-accent">{service?.name}</p>
-                  <h3 className="mt-2 text-[clamp(28px,3.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.022em]">
+                  <h3 className="display mt-2 text-[clamp(28px,3.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.022em]">
                     {title}
                   </h3>
                   <p className="mt-4 text-[17px] leading-[1.45] text-stage-mute">{text}</p>

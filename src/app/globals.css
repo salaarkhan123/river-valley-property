@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens. Apple-style neutrals with River Valley green. */
+/* Design tokens. Apple-style neutrals with river blue and gold. */
 @theme {
   --color-page: #ffffff;
   --color-band: #f5f5f7;
@@ -8,23 +8,26 @@
   --color-mute: #6e6e73;
   --color-rule: #e5e5ea;
 
-  --color-brand: #1f6b4f;
-  --color-brand-dark: #154d38;
-  --color-forest: #0f3324;
-  --color-stage: #0e1512;
-  --color-stage-panel: #151e1a;
-  --color-stage-mute: #a3b1a8;
+  --color-brand: #1d4e89;
+  --color-brand-dark: #153a66;
+  --color-forest: #0c2340;
+  --color-stage: #0a1120;
+  --color-stage-panel: #121b2d;
+  --color-stage-mute: #a7b3c6;
   --color-accent: #f2b544;
-  --color-mint: #7fdcae;
+  --color-mint: #8fc4ff;
+  --color-cta: #f2b544;
+  --color-cta-hover: #e5a22a;
+  --color-cta-ink: #0c2340;
 
   /* Older names still used by the admin screens */
-  --color-river-950: #0f2a20;
-  --color-river-900: #163b2d;
-  --color-river-800: #1f6b4f;
-  --color-river-700: #26795a;
-  --color-river-600: #2f8a66;
-  --color-river-100: #e1efe8;
-  --color-river-50: #f0f7f3;
+  --color-river-950: #0c1f3a;
+  --color-river-900: #132f55;
+  --color-river-800: #1d4e89;
+  --color-river-700: #245c9e;
+  --color-river-600: #2e6db3;
+  --color-river-100: #e2ebf6;
+  --color-river-50: #f1f5fb;
   --color-sand-50: #ffffff;
   --color-sand-100: #f5f5f7;
   --color-sand-200: #e8e8ed;
@@ -38,6 +41,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Inter Variable", system-ui, "Helvetica Neue", sans-serif;
   --font-serif: var(--font-sans);
+  --font-display: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
 
   --radius-tile: 18px;
   --radius-stage: 32px;
@@ -149,4 +153,25 @@
 .link-more:hover {
   color: var(--color-brand-dark);
   text-decoration: underline;
+}
+
+/* Big condensed headlines on the public site (unlayered so it wins over tracking utilities). */
+.site :is(h1, h2, .display) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.004em;
+  line-height: 1;
+}
+
+.btn-cta {
+  display: inline-block;
+  border-radius: var(--radius-pill);
+  background: var(--color-cta);
+  color: var(--color-cta-ink);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.btn-cta:hover {
+  background: var(--color-cta-hover);
 }

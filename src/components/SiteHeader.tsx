@@ -41,7 +41,7 @@ export function SiteHeader({ phone }: { phone?: string }) {
           </button>
           <Link
             href="/book"
-            className="whitespace-nowrap rounded-pill bg-brand px-4 py-1.5 font-medium text-white transition-colors hover:bg-brand-dark"
+            className="btn-cta whitespace-nowrap px-4 py-1.5"
           >
             Book a job
           </Link>

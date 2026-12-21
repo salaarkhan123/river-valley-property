@@ -24,7 +24,7 @@ export function MobileBookBar({ phone }: { phone?: string }) {
           )}
           <Link
             href="/book"
-            className="flex-[2] rounded-pill bg-brand py-3 text-center text-[15px] font-semibold text-white"
+            className="btn-cta flex-[2] py-3 text-center text-[15px]"
           >
             Book online
           </Link>

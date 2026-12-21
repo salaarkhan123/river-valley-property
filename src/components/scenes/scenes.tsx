@@ -5,11 +5,11 @@ export interface SceneProps {
   playing: boolean;
 }
 
-const LINE = "#e8efe9";
-const MUTE = "#a3b1a8";
+const LINE = "#e9edf2";
+const MUTE = "#a7b3c6";
 const ACCENT = "#f2b544";
-const MINT = "#7fdcae";
-const BRAND = "#1f6b4f";
+const MINT = "#8fc4ff";
+const BRAND = "#1d4e89";
 
 function cls(playing: boolean) {
   return `${s.scene} ${playing ? "" : s.paused} h-auto w-full`;
@@ -26,8 +26,8 @@ export function JunkScene({ playing }: SceneProps) {
       <line x1="0" y1="314" x2="560" y2="314" stroke="#ffffff24" strokeWidth="2" />
       <g className={s.truck}>
         <path d="M70 298 V238 Q70 226 82 226 H140 L172 254 V298 Z" fill={BRAND} />
-        <path d="M128 234 H142 L164 254 H128 Z" fill="#a3d9c0" opacity="0.85" />
-        <rect x="172" y="282" width="26" height="6" rx="2" fill="#3b4a43" />
+        <path d="M128 234 H142 L164 254 H128 Z" fill="#b9d8f2" opacity="0.85" />
+        <rect x="172" y="282" width="26" height="6" rx="2" fill="#3a475a" />
         <rect x="198" y="196" width="250" height="102" rx="6" fill="#ffffff0d" stroke={LINE} strokeWidth="3" />
         <rect className={s.box1} x="212" y="248" width="62" height="46" rx="3" fill="#c9a27a" />
         <rect className={s.box2} x="280" y="236" width="72" height="58" rx="3" fill="#b98e62" />
@@ -35,7 +35,7 @@ export function JunkScene({ playing }: SceneProps) {
         <rect className={s.box4} x="226" y="206" width="104" height="32" rx="10" fill={MINT} />
         {[110, 250, 400].map((cx) => (
           <g key={cx} className={s.wheel}>
-            <circle cx={cx} cy="300" r="16" fill="#0b100e" stroke={LINE} strokeWidth="3" />
+            <circle cx={cx} cy="300" r="16" fill="#0a0f18" stroke={LINE} strokeWidth="3" />
             <line x1={cx} y1="290" x2={cx} y2="310" stroke={MUTE} strokeWidth="2" />
           </g>
         ))}
@@ -116,19 +116,19 @@ export function PowerWashScene({ playing }: SceneProps) {
         </clipPath>
       </defs>
       <g clipPath={`url(#${id}-drive)`}>
-        <rect x="80" y="170" width="400" height="140" fill="#3d4842" />
+        <rect x="80" y="170" width="400" height="140" fill="#3c4656" />
         {[
           [150, 220, 34, 14],
           [260, 270, 46, 16],
           [380, 210, 30, 12],
           [420, 280, 24, 10],
         ].map(([cx, cy, rx, ry]) => (
-          <ellipse key={`${cx}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#262e2a" />
+          <ellipse key={`${cx}`} cx={cx} cy={cy} rx={rx} ry={ry} fill="#252d3a" />
         ))}
         <g className={s.cleanStrip}>
-          <rect x="80" y="170" width="400" height="140" fill="#c3ccc7" />
+          <rect x="80" y="170" width="400" height="140" fill="#c4cad3" />
           {[200, 240, 280].map((y) => (
-            <line key={y} x1="80" y1={y} x2="480" y2={y} stroke="#aeb8b2" strokeWidth="2" />
+            <line key={y} x1="80" y1={y} x2="480" y2={y} stroke="#aeb6c2" strokeWidth="2" />
           ))}
         </g>
       </g>
@@ -176,8 +176,8 @@ export function LawnScene({ playing }: SceneProps) {
       <g className={s.mower}>
         <line x1="62" y1="98" x2="46" y2="80" stroke={MUTE} strokeWidth="4" strokeLinecap="round" />
         <rect x="60" y="94" width="42" height="28" rx="7" fill={ACCENT} />
-        <circle cx="68" cy="124" r="5" fill="#0b100e" />
-        <circle cx="94" cy="124" r="5" fill="#0b100e" />
+        <circle cx="68" cy="124" r="5" fill="#0a0f18" />
+        <circle cx="94" cy="124" r="5" fill="#0a0f18" />
       </g>
     </svg>
   );
@@ -195,10 +195,10 @@ export function SnowScene({ playing }: SceneProps) {
   return (
     <svg viewBox="0 0 560 360" className={cls(playing)} role="img" aria-label="Snow falls while a plow clears a driveway">
       <rect x="60" y="180" width="440" height="120" rx="10" fill="#e9f1f5" />
-      <rect className={s.cleared} x="60" y="180" width="392" height="120" rx="10" fill="#2c3531" />
+      <rect className={s.cleared} x="60" y="180" width="392" height="120" rx="10" fill="#2b3341" />
       <g className={s.plow}>
         <rect x="30" y="204" width="42" height="74" rx="10" fill={BRAND} />
-        <rect x="40" y="214" width="22" height="16" rx="3" fill="#a3d9c0" opacity="0.85" />
+        <rect x="40" y="214" width="22" height="16" rx="3" fill="#b9d8f2" opacity="0.85" />
         <rect x="74" y="176" width="12" height="128" rx="4" fill={ACCENT} />
       </g>
       {FLAKES.map((f) => (
@@ -238,9 +238,9 @@ export function LightsScene({ playing }: SceneProps) {
   return (
     <svg viewBox="0 0 560 360" className={cls(playing)} role="img" aria-label="Lights turn on one by one along a house roofline">
       <line x1="0" y1="300" x2="560" y2="300" stroke="#ffffff24" strokeWidth="2" />
-      <rect x="170" y="170" width="220" height="130" fill="#18241f" />
-      <path d="M150 176 L280 88 L410 176" fill="#1d2b25" stroke={LINE} strokeWidth="4" strokeLinejoin="round" />
-      <rect x="262" y="236" width="36" height="64" rx="3" fill="#0f1714" stroke={MUTE} strokeWidth="2" />
+      <rect x="170" y="170" width="220" height="130" fill="#162033" />
+      <path d="M150 176 L280 88 L410 176" fill="#1b2638" stroke={LINE} strokeWidth="4" strokeLinejoin="round" />
+      <rect x="262" y="236" width="36" height="64" rx="3" fill="#0e1522" stroke={MUTE} strokeWidth="2" />
       <rect className={s.windowGlow} x="196" y="200" width="44" height="36" rx="3" fill={ACCENT} />
       <rect className={s.windowGlow} x="320" y="200" width="44" height="36" rx="3" fill={ACCENT} />
       <path d="M150 184 L280 96 L410 184" fill="none" stroke="#ffffff33" strokeWidth="1.5" />

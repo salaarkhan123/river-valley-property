@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <SiteHeader phone={phone} />
-      <main id="main" className="flex-1">
+      <main id="main" className="site flex-1">
         {children}
       </main>
       <SiteFooter phone={phone} email={email} />

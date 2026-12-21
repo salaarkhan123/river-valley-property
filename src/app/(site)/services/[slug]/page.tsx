@@ -43,7 +43,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <div className={`${motion.heroIn3} mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3`}>
           <Link
             href={`/book?service=${service.slug}`}
-            className="inline-block rounded-pill bg-brand px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-brand-dark"
+            className="btn-cta px-6 py-3 text-[17px]"
           >
             Book {service.name.toLowerCase()}
           </Link>

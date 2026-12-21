@@ -10,7 +10,7 @@ const WRAP = "mx-auto max-w-[1080px] px-6";
 const H2 = `${motion.rise} text-center text-[clamp(32px,4vw,48px)] font-semibold leading-[1.08] tracking-[-0.022em]`;
 const SUB = `${motion.rise} mx-auto mt-3.5 max-w-[640px] text-center text-[21px] leading-[1.4] text-mute`;
 const PILL =
-  "inline-block rounded-pill bg-brand px-6 py-3 text-[17px] font-medium text-white transition-colors hover:bg-brand-dark";
+  "btn-cta px-6 py-3 text-[17px]";
 const BAND = "py-[72px] md:py-[104px]";
 
 const PROMISES = ["Price confirmed before work starts", "One crew for every job", "Edmonton and area"];
@@ -102,7 +102,7 @@ export default function HomePage() {
       <section className="bg-forest py-[72px] text-white md:py-28">
         <div className={WRAP}>
           <h2 className={H2}>Built for property managers and offices.</h2>
-          <p className={`${SUB} !text-[#b9d3c4]`}>
+          <p className={`${SUB} !text-[#b9c9de]`}>
             Recurring office and clinic cleaning, rental turnovers and grounds care on one schedule and one invoice.
           </p>
           <div className={`${motion.rise} mt-12 grid gap-5 md:grid-cols-3`}>
@@ -113,7 +113,7 @@ export default function HomePage() {
             ].map(([title, text]) => (
               <div key={title} className="rounded-tile bg-white/[0.08] p-7">
                 <h3 className="text-[21px] font-semibold tracking-[-0.01em]">{title}</h3>
-                <p className="mt-2 leading-[1.45] text-[#b9d3c4]">{text}</p>
+                <p className="mt-2 leading-[1.45] text-[#b9c9de]">{text}</p>
               </div>
             ))}
           </div>
