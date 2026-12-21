@@ -1,0 +1,196 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { and, eq, gte, lte, sql } from "drizzle-orm";
+import { getDb, schema } from "@/db";
+import { requireAdmin } from "@/lib/auth";
+import { addDays, edmontonToday, formatDate, startOfWeek } from "@/lib/dates";
+import { formatMoney, formatPct, jobNumbers, loadedLabourRate } from "@/lib/money";
+import { SERVICES } from "@/lib/services";
+
+export const metadata = { title: "Job numbers" };
+
+type Range = "week" | "4weeks" | "season";
+
+const RANGE_LABEL: Record<Range, string> = {
+  week: "Week",
+  "4weeks": "Last 4 weeks",
+  season: "Last 26 weeks",
+};
+
+interface Row {
+  slug: string;
+  name: string;
+  target: number;
+  jobs: number;
+  revenue: number;
+  labour: number;
+  direct: number;
+  margin: number;
+  hours: number;
+}
+
+async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbers">["searchParams"] }) {
+  await requireAdmin();
+  const params = await searchParams;
+  const range: Range =
+    params.range === "4weeks" || params.range === "season" ? params.range : "week";
+  const today = edmontonToday();
+  const requested = typeof params.week === "string" && /^\d{4}-\d{2}-\d{2}$/.test(params.week) ? params.week : today;
+  const end = addDays(startOfWeek(requested), 6);
+  const weeks = range === "week" ? 1 : range === "4weeks" ? 4 : 26;
+  const start = addDays(end, -(weeks * 7) + 1);
+
+  const jobDate = sql<string>`coalesce(${schema.bookings.scheduledDate}, ${schema.bookings.preferredDate})`;
+  const rows = await getDb()
+    .select()
+    .from(schema.bookings)
+    .where(and(eq(schema.bookings.status, "completed"), gte(jobDate, start), lte(jobDate, end)));
+
+  const rate = loadedLabourRate();
+  const byService = new Map<string, Row>(
+    SERVICES.map((s) => [
+      s.slug,
+      { slug: s.slug, name: s.name, target: s.targetMargin, jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0, hours: 0 },
+    ]),
+  );
+  for (const b of rows) {
+    const row = byService.get(b.serviceSlug);
+    if (!row) continue;
+    const n = jobNumbers(b, rate);
+    row.jobs += 1;
+    row.revenue += n.revenue;
+    row.labour += n.labourCost;
+    row.direct += n.directCosts;
+    row.margin += n.margin;
+    row.hours += Number(b.labourHours ?? 0);
+  }
+  const table = [...byService.values()].filter((r) => r.jobs > 0).sort((a, b) => b.revenue - a.revenue);
+  const total = table.reduce(
+    (acc, r) => ({
+      jobs: acc.jobs + r.jobs,
+      revenue: acc.revenue + r.revenue,
+      labour: acc.labour + r.labour,
+      direct: acc.direct + r.direct,
+      margin: acc.margin + r.margin,
+    }),
+    { jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0 },
+  );
+  const missingNumbers = rows.filter((b) => b.labourHours === null || (b.finalPrice === null && b.quotedPrice === null)).length;
+
+  const prevWeek = addDays(startOfWeek(requested), -7);
+  const nextWeek = addDays(startOfWeek(requested), 7);
+  const link = (week: string, r: Range = range) => `/admin/numbers?range=${r}&week=${week}`;
+
+  return (
+    <>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="inline-flex rounded-lg border border-line bg-white p-1 text-sm">
+          {(Object.keys(RANGE_LABEL) as Range[]).map((r) => (
+            <Link
+              key={r}
+              href={link(requested, r)}
+              className={`rounded-md px-3 py-1.5 font-medium ${r === range ? "bg-river-800 text-white" : "text-muted hover:text-ink"}`}
+            >
+              {RANGE_LABEL[r]}
+            </Link>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 text-sm">
+          <Link href={link(prevWeek)} className="btn-secondary !py-1.5">
+            ← Earlier
+          </Link>
+          <span className="font-medium">
+            {formatDate(start)} – {formatDate(end)}
+          </span>
+          <Link href={link(nextWeek)} className="btn-secondary !py-1.5">
+            Later →
+          </Link>
+        </div>
+      </div>
+
+      <dl className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: "Completed jobs", value: String(total.jobs) },
+          { label: "Revenue", value: formatMoney(total.revenue) },
+          { label: "Margin", value: formatMoney(total.margin) },
+          { label: "Margin %", value: formatPct(total.revenue > 0 ? total.margin / total.revenue : null) },
+        ].map((s) => (
+          <div key={s.label} className="rounded-xl border border-line bg-white p-5">
+            <dt className="text-sm text-muted">{s.label}</dt>
+            <dd className="mt-2 text-2xl font-semibold text-river-900">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {missingNumbers > 0 ? (
+        <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-600">
+          {missingNumbers} completed job{missingNumbers === 1 ? " is" : "s are"} missing a price or labour hours, so margins here are overstated.
+        </p>
+      ) : null}
+
+      <div className="mt-6 overflow-x-auto rounded-xl border border-line bg-white">
+        <table className="w-full text-right text-sm">
+          <thead className="border-b border-line text-xs uppercase tracking-wider text-muted">
+            <tr>
+              <th className="px-4 py-3 text-left font-semibold">Service</th>
+              <th className="px-4 py-3 font-semibold">Jobs</th>
+              <th className="px-4 py-3 font-semibold">Revenue</th>
+              <th className="px-4 py-3 font-semibold">Revenue / job</th>
+              <th className="px-4 py-3 font-semibold">Hours / job</th>
+              <th className="px-4 py-3 font-semibold">Labour</th>
+              <th className="px-4 py-3 font-semibold">Direct costs</th>
+              <th className="px-4 py-3 font-semibold">Margin</th>
+              <th className="px-4 py-3 font-semibold">Margin %</th>
+              <th className="px-4 py-3 font-semibold">Target</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {table.length === 0 ? (
+              <tr>
+                <td colSpan={10} className="px-4 py-10 text-center text-muted">
+                  No completed jobs in this period.
+                </td>
+              </tr>
+            ) : (
+              table.map((r) => {
+                const pct = r.revenue > 0 ? r.margin / r.revenue : null;
+                const below = pct !== null && pct < r.target;
+                return (
+                  <tr key={r.slug}>
+                    <td className="px-4 py-3 text-left font-medium">{r.name}</td>
+                    <td className="px-4 py-3">{r.jobs}</td>
+                    <td className="px-4 py-3">{formatMoney(r.revenue)}</td>
+                    <td className="px-4 py-3">{formatMoney(r.revenue / r.jobs)}</td>
+                    <td className="px-4 py-3">{(r.hours / r.jobs).toFixed(1)}</td>
+                    <td className="px-4 py-3">{formatMoney(r.labour)}</td>
+                    <td className="px-4 py-3">{formatMoney(r.direct)}</td>
+                    <td className="px-4 py-3">{formatMoney(r.margin)}</td>
+                    <td className={`px-4 py-3 font-semibold ${below ? "text-danger" : "text-river-800"}`}>
+                      {formatPct(pct)}
+                    </td>
+                    <td className="px-4 py-3 text-muted">{formatPct(r.target)}</td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-xs text-muted">
+        Labour is costed at ${rate.toFixed(2)} per hour (wage plus employer costs). Margins in red are below the service&apos;s target: raise the price or cut hours per job.
+      </p>
+    </>
+  );
+}
+
+export default function NumbersPage(props: PageProps<"/admin/numbers">) {
+  return (
+    <div>
+      <h1 className="font-serif text-3xl tracking-tight text-river-900">Job numbers</h1>
+      <p className="mt-2 text-sm text-muted">Completed jobs by service, against each service&apos;s margin target.</p>
+      <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-xl bg-white" />}>
+        <Numbers searchParams={props.searchParams} />
+      </Suspense>
+    </div>
+  );
+}
