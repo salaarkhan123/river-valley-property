@@ -80,7 +80,7 @@ export function Seasons() {
                   <td colSpan={12} className="relative h-8 p-0 sm:h-9">
                     <div className="absolute inset-0 grid grid-cols-12 gap-0.5 sm:gap-1">
                       {MONTHS.map((_, i) => (
-                        <span key={i} className="rounded-[5px] bg-[#eef1f6] sm:rounded-md" />
+                        <span key={i} className="rounded-[5px] bg-[#eef4f0] sm:rounded-md" />
                       ))}
                     </div>
                     <div className="absolute inset-0 grid grid-cols-12 gap-0.5 sm:gap-1">

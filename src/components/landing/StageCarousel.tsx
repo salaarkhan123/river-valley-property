@@ -145,7 +145,7 @@ export function StageCarousel() {
                   <h3 className="display mt-3 text-balance text-[clamp(25px,3.1vw,40px)]">
                     {title}
                   </h3>
-                  <p className="mt-4 text-[17px] leading-[1.45] text-[#c3cddd]">{text}</p>
+                  <p className="mt-4 text-[17px] leading-[1.45] text-[#c3d9cb]">{text}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link
                       href={`/book?service=${slug}`}

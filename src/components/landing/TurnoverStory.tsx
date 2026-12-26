@@ -119,7 +119,7 @@ export function TurnoverStory() {
 
           <div className="rounded-[24px] bg-page p-4 shadow-[0_0_0_1px_rgb(12_35_64/0.06),0_30px_60px_-30px_rgb(12_35_64/0.35)] md:rounded-stage md:p-6">
             <svg viewBox="0 0 600 440" className="h-auto w-full" role="img" aria-label="A house before and after a turnover: junk hauled away, windows cleaned, driveway washed, ready to rent">
-              <rect x="0" y="330" width="600" height="110" fill="#e8eef6" />
+              <rect x="0" y="330" width="600" height="110" fill="#e8f2ec" />
               {/* driveway */}
               <rect x="120" y="330" width="360" height="104" rx="6" fill="#8a948f" />
               {[[180, 372, 30, 10], [300, 400, 44, 12], [420, 360, 26, 9]].map(([cx, cy, rx, ry]) => (
@@ -129,7 +129,7 @@ export function TurnoverStory() {
               {/* house */}
               <rect x="150" y="160" width="300" height="170" fill="#ffffff" stroke={LINE} strokeWidth="3" />
               <path d="M128 168 L300 64 L472 168" fill="#f5f5f7" stroke="#1d1d1f" strokeWidth="4" strokeLinejoin="round" />
-              <rect x="276" y="240" width="48" height="90" rx="4" fill="#1d4e89" />
+              <rect x="276" y="240" width="48" height="90" rx="4" fill="#2c7a4b" />
               <circle cx="315" cy="288" r="3" fill="#f2b544" />
               {[180, 350].map((x) => (
                 <g key={x}>
@@ -155,7 +155,7 @@ export function TurnoverStory() {
               {/* sign */}
               <g className="tv-sign">
                 <line x1="540" y1="250" x2="540" y2="340" stroke="#1d1d1f" strokeWidth="4" />
-                <rect x="486" y="218" width="108" height="44" rx="10" fill="#1d4e89" />
+                <rect x="486" y="218" width="108" height="44" rx="10" fill="#2c7a4b" />
                 <text x="540" y="246" textAnchor="middle" fill="#ffffff" fontSize="17" fontWeight="600" fontFamily="inherit">
                   Ready
                 </text>

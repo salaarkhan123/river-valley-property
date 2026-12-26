@@ -6,10 +6,10 @@ export interface SceneProps {
 }
 
 const LINE = "#e9edf2";
-const MUTE = "#a7b3c6";
+const MUTE = "#a9c2b3";
 const ACCENT = "#f2b544";
-const MINT = "#8fc4ff";
-const BRAND = "#1d4e89";
+const MINT = "#9fe0b8";
+const BRAND = "#2c7a4b";
 
 function cls(playing: boolean) {
   return `${s.scene} ${playing ? "" : s.paused} h-auto w-full`;
@@ -35,7 +35,7 @@ export function JunkScene({ playing }: SceneProps) {
         <rect className={s.box4} x="226" y="206" width="104" height="32" rx="10" fill={MINT} />
         {[110, 250, 400].map((cx) => (
           <g key={cx} className={s.wheel}>
-            <circle cx={cx} cy="300" r="16" fill="#0a0f18" stroke={LINE} strokeWidth="3" />
+            <circle cx={cx} cy="300" r="16" fill="#0b1a12" stroke={LINE} strokeWidth="3" />
             <line x1={cx} y1="290" x2={cx} y2="310" stroke={MUTE} strokeWidth="2" />
           </g>
         ))}
@@ -176,8 +176,8 @@ export function LawnScene({ playing }: SceneProps) {
       <g className={s.mower}>
         <line x1="62" y1="98" x2="46" y2="80" stroke={MUTE} strokeWidth="4" strokeLinecap="round" />
         <rect x="60" y="94" width="42" height="28" rx="7" fill={ACCENT} />
-        <circle cx="68" cy="124" r="5" fill="#0a0f18" />
-        <circle cx="94" cy="124" r="5" fill="#0a0f18" />
+        <circle cx="68" cy="124" r="5" fill="#0b1a12" />
+        <circle cx="94" cy="124" r="5" fill="#0b1a12" />
       </g>
     </svg>
   );
@@ -194,7 +194,7 @@ const FLAKES = Array.from({ length: 18 }, (_, i) => ({
 export function SnowScene({ playing }: SceneProps) {
   return (
     <svg viewBox="0 0 560 360" className={cls(playing)} role="img" aria-label="Snow falls while a plow clears a driveway">
-      <rect x="60" y="180" width="440" height="120" rx="10" fill="#e9f1f5" />
+      <rect x="60" y="180" width="440" height="120" rx="10" fill="#e9f4ee" />
       <rect className={s.cleared} x="60" y="180" width="392" height="120" rx="10" fill="#2b3341" />
       <g className={s.plow}>
         <rect x="30" y="204" width="42" height="74" rx="10" fill={BRAND} />
