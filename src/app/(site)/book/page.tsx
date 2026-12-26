@@ -10,41 +10,42 @@ export const metadata: Metadata = {
 export default function BookPage() {
   const phone = process.env.NEXT_PUBLIC_PHONE;
   return (
-    <div className="mx-auto grid max-w-[1080px] gap-12 px-6 pb-24 pt-14 md:grid-cols-[1.6fr_1fr]">
+    <div className="mx-auto grid max-w-[1080px] gap-10 px-5 pb-20 pt-10 sm:px-6 md:grid-cols-[1.6fr_1fr] md:gap-12 md:pb-24 md:pt-14">
       <div>
-        <h1 className="text-[clamp(36px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-          Book a job
-        </h1>
-        <p className="mt-3 text-[19px] text-muted">
-          Takes about two minutes. Nothing is charged now.
+        <h1 className="text-[clamp(36px,5vw,56px)] text-ink">Book a job</h1>
+        <p className="mt-3 text-[17px] text-mute md:text-[19px]">
+          Two minutes. Nothing is charged now.
         </p>
-        <div className="mt-8">
-          <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-white" />}>
+        <div className="mt-7">
+          <Suspense fallback={<div className="h-96 animate-pulse rounded-tile bg-band" />}>
             <BookingForm />
           </Suspense>
         </div>
       </div>
-      <aside className="h-fit space-y-5 rounded-tile bg-band p-7 text-[15px] md:sticky md:top-20">
-        <h2 className="font-semibold text-ink">What happens next</h2>
-        <ol className="space-y-4 text-muted">
-          <li>
-            <span className="font-semibold text-ink">1. </span>
-            You get an email with your booking reference.
-          </li>
-          <li>
-            <span className="font-semibold text-ink">2. </span>
-            Within one business day we confirm the date, time window and price.
-          </li>
-          <li>
-            <span className="font-semibold text-ink">3. </span>
-            The crew arrives in your window and sends photos when done.
-          </li>
+      <aside className="h-fit rounded-tile bg-band p-6 text-[15px] ring-1 ring-rule sm:p-7 md:sticky md:top-20">
+        <h2 className="text-[22px] text-ink">What happens next</h2>
+        <ol className="mt-5 space-y-4 text-ink">
+          {[
+            "We email your booking reference.",
+            "Within one business day we confirm your date, time window and price.",
+            "The crew arrives in your window and sends photos when done.",
+          ].map((text, i) => (
+            <li key={text} className="flex gap-3 leading-[1.4]">
+              <span
+                aria-hidden="true"
+                className="mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-semibold text-white"
+              >
+                {i + 1}
+              </span>
+              {text}
+            </li>
+          ))}
         </ol>
         {phone ? (
-          <p className="border-t border-line pt-5 text-muted">
-            Rather talk to someone?{" "}
+          <p className="mt-6 border-t border-rule pt-5 text-mute">
+            Rather talk?{" "}
             <a
-              className="font-semibold text-river-800"
+              className="whitespace-nowrap font-semibold text-brand hover:underline"
               href={`tel:${phone.replace(/[^\d+]/g, "")}`}
             >
               Call {phone}

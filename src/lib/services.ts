@@ -38,11 +38,11 @@ export const SERVICES: Service[] = [
     slug: "junk-removal",
     name: "Junk removal",
     group: "Haul & move",
-    short: "We load it, haul it and sort what can be donated or recycled.",
+    short: "We load it, haul it and donate or recycle what we can.",
     description:
-      "Furniture, appliances, renovation debris and whole-unit cleanouts. Priced by how much space your items take in the trailer, quoted before we lift anything.",
+      "Furniture, appliances, renovation debris and full cleanouts. You pay for the trailer space you fill, quoted before we lift anything.",
     includes: [
-      "Two-person crew does all the lifting",
+      "Two-person crew does the lifting",
       "Upfront price by load size",
       "Donation and recycling drop-offs",
       "Sweep-up after loading",
@@ -60,7 +60,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Roughly how much?",
     detailsPrompt:
-      "What needs to go? Note anything heavy (appliances, hot tubs, concrete) and where it is (basement, garage, upstairs).",
+      "What needs to go, and where is it (basement, garage, upstairs)? Mention anything heavy.",
     targetMargin: 0.5,
     businessFriendly: true,
   },
@@ -68,14 +68,14 @@ export const SERVICES: Service[] = [
     slug: "moving-help",
     name: "Moving help",
     group: "Haul & move",
-    short: "Two strong movers by the hour. You rent the truck, we do the lifting.",
+    short: "Two movers by the hour. You rent the truck, we lift.",
     description:
-      "Loading and unloading help for apartments, townhouses and offices. Book by the hour with a two-hour minimum.",
+      "Loading and unloading for apartments, houses and offices. Booked by the hour, two-hour minimum.",
     includes: [
-      "Two-person crew with dollies, straps and blankets",
+      "Two movers with dollies, straps and blankets",
       "Loading, unloading or both",
       "Furniture disassembly on request",
-      "Add junk haul-away for what you leave behind",
+      "Junk haul-away as an add-on",
     ],
     priceFrom: "$90/hr",
     priceNote: "Two movers, two-hour minimum.",
@@ -88,7 +88,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Size of the move",
     detailsPrompt:
-      "Loading, unloading or both? Include both addresses if unloading, floors, elevators, and any heavy items.",
+      "Loading, unloading or both? Add the second address, floors, elevators and heavy items.",
     targetMargin: 0.45,
     businessFriendly: true,
   },
@@ -98,11 +98,11 @@ export const SERVICES: Service[] = [
     group: "Clean",
     short: "Evening cleaning for offices and clinics on a set schedule.",
     description:
-      "Recurring cleaning for offices, clinics and dental practices from 1,500 to 10,000 sq ft. Bonded cleaners, checklists and photo proof after every visit.",
+      "Scheduled cleaning for offices, clinics and dental practices, with a checklist and photos after every visit.",
     includes: [
-      "Evening or weekend visits on your schedule",
-      "Checklist and photo report every visit",
-      "Clinic-grade disinfection for exam rooms",
+      "Evening or weekend visits",
+      "Checklist and photos every visit",
+      "Exam rooms disinfected",
       "One point of contact",
     ],
     priceFrom: "Custom quote",
@@ -116,7 +116,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Space size",
     detailsPrompt:
-      "Type of space (office, clinic, dental), how often you want cleaning, and anything specific (kitchens, washrooms, floors).",
+      "Type of space, how often you want cleaning, and any focus areas (kitchen, washrooms, floors).",
     targetMargin: 0.45,
     businessFriendly: true,
   },
@@ -124,14 +124,14 @@ export const SERVICES: Service[] = [
     slug: "move-out-cleaning",
     name: "Move-out & turnover cleaning",
     group: "Clean",
-    short: "Deep cleans that get units ready to rent or hand back.",
+    short: "Deep cleans that get a unit ready to rent or hand back.",
     description:
-      "For tenants, landlords, property managers and short-term rental hosts. Ovens, fridges, baseboards, walls and floors, with a photo checklist for every room.",
+      "For tenants, landlords, property managers and rental hosts. Every room deep cleaned, with a photo checklist.",
     includes: [
-      "Kitchen deep clean including oven and fridge",
+      "Kitchen, including oven and fridge",
       "Bathrooms, baseboards, walls and floors",
       "Photo checklist for every room",
-      "Add junk removal or carpet shampoo",
+      "Junk removal or carpet shampoo as add-ons",
     ],
     priceFrom: "From $300",
     priceNote: "One-bedroom unit. Larger homes quoted by size.",
@@ -144,7 +144,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Unit size",
     detailsPrompt:
-      "Is the unit empty? Any problem areas (oven, carpets, pet hair)? Property managers: list units if booking several.",
+      "Is the unit empty? Any problem areas (oven, carpets, pet hair)? Booking several units? List them.",
     targetMargin: 0.54,
     businessFriendly: true,
   },
@@ -154,12 +154,12 @@ export const SERVICES: Service[] = [
     group: "Outdoor",
     short: "Driveways, siding, decks and garage floors.",
     description:
-      "Commercial-grade pressure and soft washing for concrete, siding, decks, fences and garage floors.",
+      "Pressure and soft washing for concrete, siding, decks, fences and garage floors.",
     includes: [
-      "Surface cleaner for streak-free concrete",
+      "Even, streak-free concrete",
       "Soft wash for siding",
       "Oil stain treatment",
-      "Rinse-down of windows and walkways",
+      "Windows and walkways rinsed",
     ],
     priceFrom: "From $120",
     priceNote: "Driveways. House exteriors from $250.",
@@ -173,7 +173,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "What needs washing?",
     detailsPrompt:
-      "Approximate size, surface type (concrete, pavers, vinyl, wood) and any stains.",
+      "Rough size, surface (concrete, pavers, vinyl, wood) and any stains.",
     targetMargin: 0.54,
     businessFriendly: true,
   },
@@ -183,11 +183,11 @@ export const SERVICES: Service[] = [
     group: "Outdoor",
     short: "Weekly mowing, trimming and spring cleanups.",
     description:
-      "Weekly or bi-weekly cuts on a set route from mid-May to mid-September, plus spring and fall cleanups.",
+      "Weekly or bi-weekly cuts from mid-May to mid-September, plus spring and fall cleanups.",
     includes: [
       "Mowing, trimming and edging",
-      "Clippings blown off hard surfaces",
-      "Same crew on the same day each week",
+      "Clippings blown off walks and driveway",
+      "Same day each week",
       "Spring and fall cleanups",
     ],
     priceFrom: "From $45/cut",
@@ -201,7 +201,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Plan",
     detailsPrompt:
-      "Front, back or both? Lot size, gates, dogs, and anything we should avoid.",
+      "Front, back or both? Lot size, gates, dogs and anything to avoid.",
     targetMargin: 0.37,
     businessFriendly: true,
   },
@@ -211,7 +211,7 @@ export const SERVICES: Service[] = [
     group: "Outdoor",
     short: "Streak-free windows in spring, clear gutters in fall.",
     description:
-      "Exterior and interior window cleaning and eavestrough clearing for one- and two-storey homes and storefronts.",
+      "Window cleaning and gutter clearing for one- and two-storey homes and storefronts.",
     includes: [
       "Water-fed pole for upper windows",
       "Screens and sills wiped",
@@ -229,7 +229,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Service",
     detailsPrompt:
-      "Number of storeys, roughly how many windows, and roof access notes.",
+      "Storeys, rough window count and roof access.",
     targetMargin: 0.55,
     businessFriendly: true,
   },
@@ -239,7 +239,7 @@ export const SERVICES: Service[] = [
     group: "Haul & move",
     short: "Clear the garage, haul the junk, wash the floor.",
     description:
-      "One visit: we sort, haul away what you don't want and power wash the floor so you can park again.",
+      "In one visit we sort, haul away what you don't want and power wash the floor.",
     includes: [
       "Sorting into keep, donate and dump",
       "Junk haul-away",
@@ -261,15 +261,15 @@ export const SERVICES: Service[] = [
     group: "Seasonal",
     short: "Driveways and walks cleared after every snowfall.",
     description:
-      "Monthly plans that keep driveways and sidewalks clear within the city's 48-hour rule, including ice melt.",
+      "Monthly plans that keep your driveway and sidewalks clear, ice melt included.",
     includes: [
       "Clearing after every snowfall",
       "Sidewalks, driveway and front steps",
       "Ice melt on walkways",
-      "Photo confirmation after each visit",
+      "Photo after each visit",
     ],
     priceFrom: "From $200/month",
-    priceNote: "Standard driveway and walks, November to March.",
+    priceNote: "Standard driveway and walks.",
     months: [11, 12, 1, 2, 3],
     sizeOptions: [
       "Sidewalks only",
@@ -279,7 +279,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Property",
     detailsPrompt:
-      "Corner lot? Back lane access? Any steps, ramps or areas to avoid?",
+      "Corner lot? Back lane? Any steps, ramps or areas to avoid?",
     targetMargin: 0.35,
     businessFriendly: true,
   },
@@ -287,9 +287,9 @@ export const SERVICES: Service[] = [
     slug: "holiday-lights",
     name: "Holiday lights",
     group: "Seasonal",
-    short: "Installed in fall, taken down in January, stored by us.",
+    short: "Up in fall, down in January, stored by us.",
     description:
-      "Commercial-grade lights on your roofline, trees and shrubs. We install, maintain, remove and store them each year.",
+      "Lights on your roofline, trees and shrubs. We install, repair, take down and store them.",
     includes: [
       "Lights supplied, or we hang yours",
       "Roofline, trees and shrubs",
@@ -297,7 +297,7 @@ export const SERVICES: Service[] = [
       "January takedown and storage",
     ],
     priceFrom: "From $450",
-    priceNote: "Standard roofline, install and takedown included.",
+    priceNote: "Standard roofline. Takedown included.",
     months: [9, 10, 11, 12, 1],
     sizeOptions: [
       "Bungalow roofline",
@@ -307,7 +307,7 @@ export const SERVICES: Service[] = [
     ],
     sizeLabel: "Display",
     detailsPrompt:
-      "Colour preference (warm white, multi), trees to wrap, and outlet locations.",
+      "Colour (warm white or multi), trees to wrap and where your outlets are.",
     targetMargin: 0.45,
     businessFriendly: true,
   },

@@ -4,7 +4,7 @@ import { and, eq, gte, lte, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { addDays, edmontonToday, formatDate, startOfWeek } from "@/lib/dates";
-import { formatMoney, formatPct, jobNumbers, loadedLabourRate } from "@/lib/money";
+import { formatMoney, formatPct, loadedLabourRate } from "@/lib/money";
 import { SERVICES } from "@/lib/services";
 
 export const metadata = { title: "Job numbers" };
@@ -41,10 +41,22 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
   const start = addDays(end, -(weeks * 7) + 1);
 
   const jobDate = sql<string>`coalesce(${schema.bookings.scheduledDate}, ${schema.bookings.preferredDate})`;
-  const rows = await getDb()
-    .select()
-    .from(schema.bookings)
-    .where(and(eq(schema.bookings.status, "completed"), gte(jobDate, start), lte(jobDate, end)));
+  // One row per service, totalled in Postgres, so the page costs the same
+  // however many completed jobs the range holds. Sums of numeric columns come
+  // back from postgres-js as strings.
+  const b = schema.bookings;
+  const groups = await getDb()
+    .select({
+      slug: b.serviceSlug,
+      jobs: sql<number>`count(*)::int`,
+      revenue: sql<string>`coalesce(sum(coalesce(${b.finalPrice}, ${b.quotedPrice}, 0)), 0)`,
+      hours: sql<string>`coalesce(sum(coalesce(${b.labourHours}, 0)), 0)`,
+      direct: sql<string>`coalesce(sum(coalesce(${b.directCosts}, 0)), 0)`,
+      missing: sql<number>`(count(*) filter (where ${b.labourHours} is null or (${b.finalPrice} is null and ${b.quotedPrice} is null)))::int`,
+    })
+    .from(b)
+    .where(and(eq(b.status, "completed"), gte(jobDate, start), lte(jobDate, end)))
+    .groupBy(b.serviceSlug);
 
   const rate = loadedLabourRate();
   const byService = new Map<string, Row>(
@@ -53,16 +65,18 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
       { slug: s.slug, name: s.name, target: s.targetMargin, jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0, hours: 0 },
     ]),
   );
-  for (const b of rows) {
-    const row = byService.get(b.serviceSlug);
+  let missingNumbers = 0;
+  for (const g of groups) {
+    // Counted for every completed job in range, including a service that is no longer offered.
+    missingNumbers += Number(g.missing);
+    const row = byService.get(g.slug);
     if (!row) continue;
-    const n = jobNumbers(b, rate);
-    row.jobs += 1;
-    row.revenue += n.revenue;
-    row.labour += n.labourCost;
-    row.direct += n.directCosts;
-    row.margin += n.margin;
-    row.hours += Number(b.labourHours ?? 0);
+    row.jobs = Number(g.jobs);
+    row.revenue = Number(g.revenue);
+    row.hours = Number(g.hours);
+    row.direct = Number(g.direct);
+    row.labour = row.hours * rate;
+    row.margin = row.revenue - row.labour - row.direct;
   }
   const table = [...byService.values()].filter((r) => r.jobs > 0).sort((a, b) => b.revenue - a.revenue);
   const total = table.reduce(
@@ -75,7 +89,6 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
     }),
     { jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0 },
   );
-  const missingNumbers = rows.filter((b) => b.labourHours === null || (b.finalPrice === null && b.quotedPrice === null)).length;
 
   const prevWeek = addDays(startOfWeek(requested), -7);
   const nextWeek = addDays(startOfWeek(requested), 7);

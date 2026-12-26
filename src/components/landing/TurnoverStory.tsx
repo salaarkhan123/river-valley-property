@@ -8,10 +8,10 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const STEPS = [
-  { title: "Haul", text: "Furniture, boxes and whatever the last tenant left behind go in the trailer." },
+  { title: "Haul", text: "Furniture, boxes and whatever the last tenant left." },
   { title: "Clean", text: "Kitchen, bathrooms, glass and baseboards, with a photo of every room." },
   { title: "Wash", text: "Driveway, walkway and garage floor power washed." },
-  { title: "Ready", text: "One invoice. The unit is ready to list or hand back." },
+  { title: "Ready", text: "One invoice. Ready to list or hand back." },
 ];
 
 const LINE = "#d2d2d7";
@@ -29,7 +29,7 @@ export function TurnoverStory() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
-        gsap.set(".tv-step", { opacity: 0.28 });
+        gsap.set(".tv-step", { opacity: 0.4 });
         gsap.set(".tv-step-0", { opacity: 1 });
         gsap.set(".tv-clean", { scaleX: 0, transformOrigin: "0% 50%" });
         gsap.set(".tv-sign", { y: 40, opacity: 0 });
@@ -59,19 +59,19 @@ export function TurnoverStory() {
         );
 
         // 2. Clean
-        tl.to(".tv-step-0", { opacity: 0.28, duration: 0.2 }, 1)
+        tl.to(".tv-step-0", { opacity: 0.4, duration: 0.2 }, 1)
           .to(".tv-step-1", { opacity: 1, duration: 0.2 }, 1)
           .to(".tv-grime", { scaleX: 0, transformOrigin: "100% 50%", duration: 0.7 }, 1.1)
           .to(".tv-sparkle", { scale: 1, opacity: 1, stagger: 0.08, duration: 0.25 }, 1.55)
           .to(".tv-sparkle", { scale: 0, opacity: 0, duration: 0.2 }, 1.9);
 
         // 3. Wash
-        tl.to(".tv-step-1", { opacity: 0.28, duration: 0.2 }, 2)
+        tl.to(".tv-step-1", { opacity: 0.4, duration: 0.2 }, 2)
           .to(".tv-step-2", { opacity: 1, duration: 0.2 }, 2)
           .to(".tv-clean", { scaleX: 1, duration: 0.8, ease: "none" }, 2.1);
 
         // 4. Ready
-        tl.to(".tv-step-2", { opacity: 0.28, duration: 0.2 }, 3)
+        tl.to(".tv-step-2", { opacity: 0.4, duration: 0.2 }, 3)
           .to(".tv-step-3", { opacity: 1, duration: 0.2 }, 3)
           .to(".tv-glow", { opacity: 0.9, duration: 0.4 }, 3.1)
           .to(".tv-sign", { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 3.2);
@@ -92,32 +92,32 @@ export function TurnoverStory() {
 
   return (
     <section ref={root} id="turnover" className="bg-band">
-      <div className="tv-pin flex min-h-screen items-center py-20 md:py-0">
-        <div className="mx-auto grid w-full max-w-[1080px] items-center gap-12 px-6 md:grid-cols-[1fr_1.2fr]">
+      <div className="tv-pin flex items-center py-[72px] md:min-h-screen md:py-0">
+        <div className="mx-auto grid w-full max-w-[1080px] items-center gap-10 px-6 md:grid-cols-[1fr_1.2fr] md:gap-14">
           <div>
-            <p className="text-[17px] font-semibold text-brand">For property managers</p>
-            <h2 className="mt-2 text-[clamp(32px,4vw,48px)] font-semibold leading-[1.08] tracking-[-0.022em]">
-              A whole turnover. One booking.
+            <p className="eyebrow">For property managers</p>
+            <h2 className="h-section mt-3 md:!text-[clamp(32px,4vw,48px)]">
+              <span className="block md:whitespace-nowrap">A whole turnover.</span> <span className="block text-brand">One booking.</span>
             </h2>
             <ol className="mt-8 space-y-5">
               {STEPS.map((step, i) => (
                 <li key={step.title} className={`tv-step tv-step-${i} flex gap-4`}>
-                  <span className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-[15px] font-semibold text-white">
+                  <span aria-hidden="true" className="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-brand text-[15px] font-semibold text-white">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="text-[21px] font-semibold tracking-[-0.01em]">{step.title}</h3>
-                    <p className="text-mute">{step.text}</p>
+                    <h3 className="text-[21px] font-semibold leading-[1.25] tracking-[-0.01em]">{step.title}</h3>
+                    <p className="leading-[1.45] text-mute">{step.text}</p>
                   </div>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 h-1 overflow-hidden rounded-full bg-rule">
+            <div aria-hidden="true" className="mt-8 hidden h-1 overflow-hidden rounded-full bg-[#dcdce2] md:block">
               <div className="tv-progress h-full rounded-full bg-brand" />
             </div>
           </div>
 
-          <div className="rounded-[28px] bg-page p-4 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.25)] md:p-6">
+          <div className="rounded-[24px] bg-page p-4 shadow-[0_0_0_1px_rgb(12_35_64/0.06),0_30px_60px_-30px_rgb(12_35_64/0.35)] md:rounded-stage md:p-6">
             <svg viewBox="0 0 600 440" className="h-auto w-full" role="img" aria-label="A house before and after a turnover: junk hauled away, windows cleaned, driveway washed, ready to rent">
               <rect x="0" y="330" width="600" height="110" fill="#e8eef6" />
               {/* driveway */}

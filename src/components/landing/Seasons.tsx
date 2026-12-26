@@ -43,23 +43,23 @@ export function Seasons() {
   );
   return (
     <section id="seasons" className="mx-auto max-w-[1080px] scroll-mt-12 px-6 py-[72px] md:py-[104px]">
-      <h2 className={`${motion.rise} text-center text-[clamp(32px,4vw,48px)] font-semibold leading-[1.08] tracking-[-0.022em]`}>
+      <h2 className={`${motion.rise} h-section text-center`}>
         The whole year, covered.
       </h2>
-      <p className={`${motion.rise} mx-auto mt-3.5 max-w-[640px] text-center text-[21px] leading-[1.4] text-mute`}>
-        When the lawns stop, the lights go up. When the snow melts, the power washers come out.
+      <p className={`${motion.rise} sub-section mx-auto mt-4 max-w-[560px] text-center`}>
+        See which services run each month.
       </p>
 
-      <div className={`${motion.rise} mt-12 overflow-x-clip`}>
+      <div className={`${motion.rise} season-card mt-10 overflow-x-clip rounded-tile px-2.5 pb-3 pt-4 sm:px-7 sm:pb-6 sm:pt-6 md:mt-12`}>
         <table className="w-full table-fixed border-separate border-spacing-y-2 text-[13px] sm:text-[15px]">
           <caption className="sr-only">Months each service runs</caption>
           <thead>
             <tr>
-              <th scope="col" className="w-28 text-left font-normal text-mute sm:w-48">
+              <th scope="col" className="w-[118px] text-left font-normal text-mute sm:w-48">
                 <span className="sr-only">Service</span>
               </th>
               {MONTHS.map((m, i) => (
-                <th key={i} scope="col" className="text-center text-[13px] font-medium text-mute">
+                <th key={i} scope="col" className="pb-1 text-center text-[12px] font-semibold text-mute sm:text-[13px]">
                   <abbr title={MONTH_NAMES[i]} className="no-underline">
                     {m}
                   </abbr>
@@ -72,22 +72,22 @@ export function Seasons() {
               const segments = runs(service);
               return (
                 <tr key={service.slug}>
-                  <th scope="row" className="pr-4 text-left font-medium">
+                  <th scope="row" className="pr-2 text-left font-medium leading-[1.25] sm:pr-4">
                     <Link href={`/services/${service.slug}`} className="text-ink hover:text-brand">
                       {service.name}
                     </Link>
                   </th>
-                  <td colSpan={12} className="relative h-9 p-0">
+                  <td colSpan={12} className="relative h-8 p-0 sm:h-9">
                     <div className="absolute inset-0 grid grid-cols-12 gap-0.5 sm:gap-1">
                       {MONTHS.map((_, i) => (
-                        <span key={i} className="rounded-md bg-band" />
+                        <span key={i} className="rounded-[5px] bg-[#eef1f6] sm:rounded-md" />
                       ))}
                     </div>
                     <div className="absolute inset-0 grid grid-cols-12 gap-0.5 sm:gap-1">
                       {segments.map(([from, to]) => (
                         <span
                           key={`${from}-${to}`}
-                          className={`${motion.sweep} rounded-md bg-brand`}
+                          className={`${motion.sweep} season-bar rounded-[5px] sm:rounded-md`}
                           style={{ gridColumn: `${from} / ${to + 1}`, gridRow: 1 }}
                         />
                       ))}

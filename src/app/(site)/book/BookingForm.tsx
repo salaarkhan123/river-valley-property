@@ -12,9 +12,16 @@ import {
   SERVICES,
   TIME_WINDOWS,
 } from "@/lib/services";
+import { ServiceIcon } from "@/components/ServiceIcon";
 import { createBooking } from "./actions";
 
-const STEPS = ["Service", "When and where", "Your details"] as const;
+const STEPS = ["Service", "When & where", "Your details"] as const;
+
+// Visual only. The shared .input focus ring is a leftover green, so use the brand blue here.
+const FIELD =
+  "input mt-1.5 focus:shadow-[0_0_0_4px_rgb(29_78_137/0.16)]! aria-[invalid=true]:bg-danger-50/50";
+const LABEL = "text-[15px] font-semibold text-ink";
+const LEGEND = "display text-[26px] text-ink md:text-[30px]";
 
 const STEP_FIELDS: Record<number, string[]> = {
   0: ["serviceSlug", "sizeOption", "details"],
@@ -44,6 +51,14 @@ export function BookingForm() {
   const [isBusiness, setIsBusiness] = useState(v.isBusiness === "true");
   const [stepError, setStepError] = useState("");
   const dateRef = useRef<HTMLInputElement>(null);
+  // One id per page load. The server uses it to recognise a double-click or a
+  // retried request and return the first booking instead of saving a second.
+  const submissionRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (submissionRef.current && !submissionRef.current.value) {
+      submissionRef.current.value = crypto.randomUUID();
+    }
+  }, []);
 
   // Date limits depend on the visitor's clock, so set them on the input after mount.
   useEffect(() => {
@@ -70,7 +85,7 @@ export function BookingForm() {
   function err(name: keyof BookingFormState["errors"]) {
     const message = state.errors[name];
     return message ? (
-      <p id={`${name}-error`} className="mt-1.5 text-sm text-danger">
+      <p id={`${name}-error`} className="mt-1.5 text-sm font-medium text-danger">
         {message}
       </p>
     ) : null;
@@ -104,19 +119,38 @@ export function BookingForm() {
   }
 
   return (
-    <form id="booking-form" onSubmit={submitWithoutReset(formAction)} noValidate className="space-y-8">
+    <form id="booking-form" onSubmit={submitWithoutReset(formAction)} noValidate className="space-y-7">
+      <input ref={submissionRef} type="hidden" name="submissionId" />
       {/* Progress */}
       <ol className="grid grid-cols-3 gap-2" aria-label="Booking steps">
         {STEPS.map((label, i) => (
-          <li key={label}>
+          <li key={label} aria-current={i === step ? "step" : undefined}>
             <div
-              className={`h-1.5 rounded-full ${i <= step ? "bg-river-700" : "bg-line"}`}
+              className={`h-1.5 rounded-full transition-colors duration-300 ${i <= step ? "bg-brand" : "bg-rule"}`}
             />
-            <p
-              className={`mt-2 text-xs font-medium ${i === step ? "text-ink" : "text-muted"}`}
-              aria-current={i === step ? "step" : undefined}
-            >
-              {i + 1}. {label}
+            <p className="mt-2.5 flex items-center gap-1.5 whitespace-nowrap text-[12px] leading-tight sm:gap-2 sm:text-[13px]">
+              <span
+                aria-hidden="true"
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold sm:h-6 sm:w-6 sm:text-[12px] ${
+                  i < step
+                    ? "bg-brand text-white"
+                    : i === step
+                      ? "bg-forest text-white"
+                      : "bg-band text-mute ring-1 ring-rule"
+                }`}
+              >
+                {i < step ? (
+                  <svg viewBox="0 0 20 20" className="h-3 w-3">
+                    <path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className={i === step ? "font-semibold text-ink" : "font-medium text-mute"}>
+                <span className="sr-only">Step {i + 1}: </span>
+                {label}
+              </span>
             </p>
           </li>
         ))}
@@ -131,18 +165,18 @@ export function BookingForm() {
       </div>
 
       {/* Step 1: service */}
-      <fieldset className={step === 0 ? "space-y-6" : "hidden"}>
-        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
+      <fieldset className={step === 0 ? "space-y-5" : "hidden"}>
+        <legend className={LEGEND}>
           What do you need done?
         </legend>
         <input type="hidden" name="serviceSlug" value={serviceSlug} />
         <div className="space-y-5">
           {SERVICE_GROUPS.map((group) => (
             <div key={group}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                 {group}
               </p>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              <div className="mt-2 grid grid-cols-2 gap-2.5">
                 {SERVICES.filter((s) => s.group === group).map((s) => {
                   const selected = s.slug === serviceSlug;
                   return (
@@ -154,21 +188,35 @@ export function BookingForm() {
                         setStepError("");
                       }}
                       aria-pressed={selected}
-                      className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
+                      className={`relative flex items-start gap-3 rounded-[14px] p-3.5 text-left transition-all duration-200 sm:p-4 ${
                         selected
-                          ? "border-brand bg-river-50 ring-2 ring-brand"
-                          : "border-rule bg-white hover:-translate-y-0.5 hover:border-brand/60"
+                          ? "bg-brand/[0.06] shadow-[0_8px_20px_-14px_rgb(29_78_137/0.6)] ring-2 ring-brand"
+                          : "bg-page ring-1 ring-rule hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-16px_rgb(12_35_64/0.45)] hover:ring-brand/50"
                       }`}
                     >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-ink">{s.name}</span>
-                        <span className="text-xs font-semibold text-river-800">
-                          {s.priceFrom}
+                      <span className="hidden shrink-0 sm:block">
+                        <ServiceIcon slug={s.slug} size={32} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block pr-5 text-[15px] font-semibold leading-[1.25] text-ink sm:text-[16px]">
+                          {s.name}
+                        </span>
+                        <span className="mt-1 block text-[13px] leading-[1.3] text-mute">
+                          <span className="block font-semibold text-brand sm:inline">{s.priceFrom}</span>
+                          <span aria-hidden="true" className="hidden sm:inline"> · </span>
+                          <span className="whitespace-nowrap">{seasonLabel(s)}</span>
                         </span>
                       </span>
-                      <span className="mt-1 block text-xs text-muted">
-                        {seasonLabel(s)}
-                      </span>
+                      {selected ? (
+                        <span
+                          aria-hidden="true"
+                          className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand text-white"
+                        >
+                          <svg viewBox="0 0 20 20" className="h-3 w-3">
+                            <path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                      ) : null}
                     </button>
                   );
                 })}
@@ -179,9 +227,9 @@ export function BookingForm() {
         {err("serviceSlug")}
 
         {service ? (
-          <div className="space-y-5 rounded-tile bg-band p-6">
+          <div className="space-y-5 rounded-tile bg-band p-5 ring-1 ring-rule sm:p-6">
             <div>
-              <label htmlFor="sizeOption" className="text-sm font-semibold">
+              <label htmlFor="sizeOption" className={LABEL}>
                 {service.sizeLabel}
               </label>
               <select
@@ -189,7 +237,7 @@ export function BookingForm() {
                 name="sizeOption"
                 key={service.slug}
                 defaultValue={v.serviceSlug === service.slug ? v.sizeOption : ""}
-                className="input mt-1.5"
+                className={FIELD}
                 aria-invalid={Boolean(state.errors.sizeOption)}
               >
                 <option value="">Choose one</option>
@@ -202,17 +250,17 @@ export function BookingForm() {
               {err("sizeOption")}
             </div>
             <div>
-              <label htmlFor="details" className="text-sm font-semibold">
+              <label htmlFor="details" className={LABEL}>
                 Details
               </label>
-              <p className="text-xs text-muted">{service.detailsPrompt}</p>
+              <p className="mt-0.5 text-[13px] leading-[1.4] text-mute">{service.detailsPrompt}</p>
               <textarea
                 id="details"
                 name="details"
-                rows={4}
+                rows={3}
                 maxLength={2000}
                 defaultValue={v.details}
-                className="input mt-1.5"
+                className={FIELD}
                 aria-invalid={Boolean(state.errors.details)}
               />
               {err("details")}
@@ -223,12 +271,12 @@ export function BookingForm() {
 
       {/* Step 2: when and where */}
       <fieldset className={step === 1 ? "space-y-5" : "hidden"}>
-        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
+        <legend className={LEGEND}>
           When and where?
         </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="preferredDate" className="text-sm font-semibold">
+            <label htmlFor="preferredDate" className={LABEL}>
               Preferred date
             </label>
             <input
@@ -239,21 +287,21 @@ export function BookingForm() {
               ref={dateRef}
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="input mt-1.5"
+              className={FIELD}
               aria-invalid={Boolean(state.errors.preferredDate)}
               aria-describedby={state.errors.preferredDate ? "preferredDate-error" : undefined}
             />
             {err("preferredDate")}
           </div>
           <div>
-            <label htmlFor="timeWindow" className="text-sm font-semibold">
+            <label htmlFor="timeWindow" className={LABEL}>
               Time window
             </label>
             <select
               id="timeWindow"
               name="timeWindow"
               defaultValue={v.timeWindow || "flexible"}
-              className="input mt-1.5"
+              className={FIELD}
             >
               {TIME_WINDOWS.map((w) => (
                 <option key={w.value} value={w.value}>
@@ -264,13 +312,13 @@ export function BookingForm() {
           </div>
         </div>
         {outOfSeason && service ? (
-          <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-600">
-            {service.name} usually runs {seasonLabel(service)}. You can still
-            book, and we&apos;ll confirm whether that date works.
+          <p className="rounded-[12px] border-l-4 border-accent bg-amber-50 px-4 py-3 text-sm text-ink">
+            {service.name} usually runs {seasonLabel(service)}. Book anyway and
+            we&apos;ll confirm if that date works.
           </p>
         ) : null}
         <div>
-          <label htmlFor="address" className="text-sm font-semibold">
+          <label htmlFor="address" className={LABEL}>
             Street address
           </label>
           <input
@@ -279,14 +327,14 @@ export function BookingForm() {
             required
             autoComplete="street-address"
             defaultValue={v.address}
-            className="input mt-1.5"
+            className={FIELD}
             aria-invalid={Boolean(state.errors.address)}
           />
           {err("address")}
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="city" className="text-sm font-semibold">
+            <label htmlFor="city" className={LABEL}>
               City
             </label>
             <input
@@ -295,21 +343,21 @@ export function BookingForm() {
               required
               autoComplete="address-level2"
               defaultValue={v.city || "Edmonton"}
-              className="input mt-1.5"
+              className={FIELD}
               aria-invalid={Boolean(state.errors.city)}
             />
             {err("city")}
           </div>
           <div>
-            <label htmlFor="postalCode" className="text-sm font-semibold">
-              Postal code <span className="font-normal text-muted">(optional)</span>
+            <label htmlFor="postalCode" className={LABEL}>
+              Postal code <span className="font-normal text-mute">(optional)</span>
             </label>
             <input
               id="postalCode"
               name="postalCode"
               autoComplete="postal-code"
               defaultValue={v.postalCode}
-              className="input mt-1.5 uppercase"
+              className={`${FIELD} uppercase`}
               aria-invalid={Boolean(state.errors.postalCode)}
             />
             {err("postalCode")}
@@ -319,11 +367,11 @@ export function BookingForm() {
 
       {/* Step 3: details */}
       <fieldset className={step === 2 ? "space-y-5" : "hidden"}>
-        <legend className="text-[28px] font-semibold tracking-[-0.022em] text-ink">
+        <legend className={LEGEND}>
           How do we reach you?
         </legend>
         <div>
-          <label htmlFor="customerName" className="text-sm font-semibold">
+          <label htmlFor="customerName" className={LABEL}>
             Full name
           </label>
           <input
@@ -331,14 +379,14 @@ export function BookingForm() {
             name="customerName"
             autoComplete="name"
             defaultValue={v.customerName}
-            className="input mt-1.5"
+            className={FIELD}
             aria-invalid={Boolean(state.errors.customerName)}
           />
           {err("customerName")}
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="customerEmail" className="text-sm font-semibold">
+            <label htmlFor="customerEmail" className={LABEL}>
               Email
             </label>
             <input
@@ -347,13 +395,13 @@ export function BookingForm() {
               type="email"
               autoComplete="email"
               defaultValue={v.customerEmail}
-              className="input mt-1.5"
+              className={FIELD}
               aria-invalid={Boolean(state.errors.customerEmail)}
             />
             {err("customerEmail")}
           </div>
           <div>
-            <label htmlFor="customerPhone" className="text-sm font-semibold">
+            <label htmlFor="customerPhone" className={LABEL}>
               Phone
             </label>
             <input
@@ -362,25 +410,25 @@ export function BookingForm() {
               type="tel"
               autoComplete="tel"
               defaultValue={v.customerPhone}
-              className="input mt-1.5"
+              className={FIELD}
               aria-invalid={Boolean(state.errors.customerPhone)}
             />
             {err("customerPhone")}
           </div>
         </div>
-        <label className="flex items-center gap-3 text-sm">
+        <label className="flex cursor-pointer items-center gap-3 rounded-[12px] bg-band px-4 py-3.5 text-[15px] text-ink ring-1 ring-rule">
           <input
             type="checkbox"
             name="isBusiness"
             checked={isBusiness}
             onChange={(e) => setIsBusiness(e.target.checked)}
-            className="h-4 w-4 accent-river-700"
+            className="h-[18px] w-[18px] shrink-0 accent-brand"
           />
-          This is for a business or property I manage
+          For a business or a property I manage
         </label>
         {isBusiness ? (
           <div>
-            <label htmlFor="businessName" className="text-sm font-semibold">
+            <label htmlFor="businessName" className={LABEL}>
               Business name
             </label>
             <input
@@ -388,42 +436,42 @@ export function BookingForm() {
               name="businessName"
               autoComplete="organization"
               defaultValue={v.businessName}
-              className="input mt-1.5"
+              className={FIELD}
               aria-invalid={Boolean(state.errors.businessName)}
             />
             {err("businessName")}
           </div>
         ) : null}
         {state.errors.form ? (
-          <p className="rounded-lg bg-danger-50 px-4 py-3 text-sm text-danger" role="alert">
+          <p className="rounded-[12px] bg-danger-50 px-4 py-3 text-sm font-medium text-danger ring-1 ring-danger/25" role="alert">
             {state.errors.form}
           </p>
         ) : null}
-        <p className="text-xs text-muted">
-          We&apos;ll use your details only to confirm and carry out this job.
+        <p className="text-[13px] text-mute">
+          We only use your details for this job.
         </p>
       </fieldset>
 
       {stepError ? (
-        <p className="text-sm text-danger" role="alert">
+        <p className="rounded-[12px] bg-danger-50 px-4 py-3 text-sm font-medium text-danger ring-1 ring-danger/25" role="alert">
           {stepError}
         </p>
       ) : null}
 
-      <div className="flex items-center justify-between gap-3 border-t border-line pt-6">
+      <div className="flex items-center justify-between gap-3 border-t border-rule pt-6">
         {step > 0 ? (
           <button type="button" onClick={back} className="btn-secondary">
             Back
           </button>
         ) : (
-          <span />
+          <span className="hidden sm:block" />
         )}
         {step < STEPS.length - 1 ? (
-          <button type="button" onClick={next} className="btn-primary">
+          <button key="continue" type="button" onClick={next} className="btn-cta flex-1 px-7 py-3.5 text-center text-[17px] shadow-[0_10px_24px_-12px_rgb(242_181_68/0.9)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:min-w-[180px]">
             Continue
           </button>
         ) : (
-          <button type="submit" disabled={pending} className="btn-primary">
+          <button key="submit" type="submit" disabled={pending} className="btn-cta flex-1 px-7 py-3.5 text-center text-[17px] shadow-[0_10px_24px_-12px_rgb(242_181_68/0.9)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:min-w-[180px]">
             {pending ? "Sending…" : "Request booking"}
           </button>
         )}

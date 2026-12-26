@@ -38,9 +38,41 @@ Open http://localhost:3000 and http://localhost:3000/admin.
 4. Run the migration once against the production database: `DATABASE_URL=... npm run db:migrate`.
 5. Deploy, then sign in at `/admin`.
 
-## Changing the schema
+## Database
 
-Edit `src/db/schema.ts`, run `npm run db:generate` to create a migration in `drizzle/`, then `npm run db:migrate`.
+Postgres, with the schema in `src/db/schema.ts` and every change recorded as a numbered SQL file in `drizzle/`.
+
+**Changing the schema**
+
+1. Edit `src/db/schema.ts`.
+2. Run `npm run db:generate -- --name what_changed` to create the migration. Read the SQL it wrote.
+3. For anything Drizzle can't express (triggers, functions, data fixes), run `npx drizzle-kit generate --custom --name what_changed` and write the SQL by hand.
+4. Run `npm run db:migrate`. Never edit a migration that has already been applied to production; add a new one.
+
+CI fails if the schema and the migrations disagree, or if the migrations don't apply to an empty database.
+
+**What the database guarantees on its own**
+
+- Prices, hours and costs can't be negative. A business booking must have a business name. A booking is marked completed if and only if it has a completed time.
+- `updated_at` is set by a trigger on every change.
+- Every status change is written to `booking_events` by a trigger, so there is a history even for changes made outside the app.
+- `submission_id` is unique: a double-clicked or retried booking form returns the first booking instead of creating a second one, and sends the emails once.
+
+**Connections**
+
+- `DATABASE_URL` should be the host's pooled connection string. The app keeps at most `DB_POOL_MAX` (default 5) connections per server instance, drops idle ones after 20 seconds and recycles them every 30 minutes.
+- `DATABASE_URL_UNPOOLED` (optional) is used for migrations, which need a direct connection.
+- Booking saves retry automatically if the connection drops mid-request.
+
+**Monitoring and backups**
+
+- `GET /api/health` returns 200 when the site can reach the database and 503 when it can't. Point an uptime monitor at it.
+- Turn on your host's point-in-time recovery (Neon and Supabase both have it) and check how many days it keeps.
+- For an extra copy you control: `pg_dump "$DATABASE_URL_UNPOOLED" --format=custom --file=river-valley-$(date +%F).dump`. Restore into an empty database with `pg_restore --no-owner --dbname="$TARGET_URL" file.dump`. Do a test restore once so you know it works.
+
+**When it grows**
+
+The admin lists and reports are indexed and paged, so they stay fast into the hundreds of thousands of bookings. The admin search uses `ILIKE '%text%'`, which scans the table; if search gets slow, add the `pg_trgm` extension and trigram indexes on the searched columns.
 
 ## Scripts
 

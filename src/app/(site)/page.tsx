@@ -7,56 +7,69 @@ import { TurnoverStory } from "@/components/landing/TurnoverStory";
 import { SERVICES } from "@/lib/services";
 
 const WRAP = "mx-auto max-w-[1080px] px-6";
-const H2 = `${motion.rise} text-center text-[clamp(32px,4vw,48px)] font-semibold leading-[1.08] tracking-[-0.022em]`;
-const SUB = `${motion.rise} mx-auto mt-3.5 max-w-[640px] text-center text-[21px] leading-[1.4] text-mute`;
-const PILL =
-  "btn-cta px-6 py-3 text-[17px]";
+const H2 = `${motion.rise} h-section text-center`;
+const SUB = `${motion.rise} sub-section mx-auto mt-4 max-w-[560px] text-center`;
+const PILL = "btn-cta px-7 py-3.5 text-[17px]";
 const BAND = "py-[72px] md:py-[104px]";
 
-const PROMISES = ["Price confirmed before work starts", "One crew for every job", "Edmonton and area"];
+const PROMISES = ["Book online in about 2 minutes", "Price confirmed before work starts", "Edmonton and area"];
 
-const STEPS = [
-  "Pick a service, a date and a time window.",
-  "We confirm your price within one business day.",
-  "The crew arrives, finishes, and sends photos.",
+const STEPS: [string, string][] = [
+  ["Book", "Pick a service, a date and a time window."],
+  ["Confirm", "We confirm your price within one business day."],
+  ["Done", "The crew arrives, finishes, and sends photos."],
 ];
+
+const BUSINESS: [string, string][] = [
+  ["Turnovers", "Haul, clean and wash scheduled together so units are ready to list."],
+  ["Offices and clinics", "Evening crews with checklists and photo reports."],
+  ["Grounds", "Lawns and washing in summer, snow clearing in winter."],
+];
+
+function Check() {
+  return (
+    <svg viewBox="0 0 16 16" width={16} height={16} aria-hidden="true" className="flex-none">
+      <circle cx="8" cy="8" r="8" fill="var(--color-accent)" />
+      <path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="var(--color-forest)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className={`${WRAP} pb-14 pt-[72px] text-center md:pt-[96px]`}>
-        <p className={`${motion.heroIn} mb-3.5 text-[19px] font-semibold text-brand`}>River Valley Property Co.</p>
-        <h1
-          className={`${motion.heroIn2} mx-auto max-w-[920px] text-[clamp(40px,6.4vw,80px)] font-semibold leading-[1.04] tracking-[-0.03em]`}
-        >
-          Hauling, cleaning and outdoor work. One crew.
-        </h1>
-        <p
-          className={`${motion.heroIn3} mx-auto mt-[22px] max-w-[640px] text-[clamp(19px,2vw,24px)] leading-[1.35] text-mute`}
-        >
-          Junk removal, moving help, cleaning, power washing, lawns, windows, snow and holiday lights across Edmonton.
-        </p>
-        <div className={`${motion.heroIn3} mt-[30px] flex flex-wrap items-center justify-center gap-x-7 gap-y-3`}>
-          <Link href="/book" className={PILL}>
-            Book a job
-          </Link>
-          <Link href="/services" className="link-more py-3 text-[19px]">
-            See every service ›
-          </Link>
+      <section className="hero-wash">
+        <div className={`${WRAP} pb-12 pt-14 text-center md:pb-16 md:pt-[88px]`}>
+          <p className={`${motion.heroIn} eyebrow mb-4`}>Edmonton property services</p>
+          <h1 className={`${motion.heroIn2} mx-auto text-[clamp(46px,8.4vw,96px)] leading-[0.98]`}>
+            <span className="block">One local crew.</span>
+            <span className="block text-brand">Ten services.</span>
+          </h1>
+          <p
+            className={`${motion.heroIn3} mx-auto mt-5 max-w-[520px] text-balance text-[clamp(18px,1.9vw,22px)] leading-[1.4] text-ink/75`}
+          >
+            Hauling, cleaning and outdoor work for homes, rentals and offices.
+          </p>
+          <div className={`${motion.heroIn3} mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2`}>
+            <Link href="/book" className={PILL}>
+              Book a job
+            </Link>
+            <Link href="/services" className="link-more py-3 text-[17px] font-medium">
+              See every service ›
+            </Link>
+          </div>
+          <ul
+            className={`${motion.heroIn3} mx-auto mt-8 flex w-fit flex-col gap-y-2 text-left text-[15px] font-medium text-ink sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6`}
+          >
+            {PROMISES.map((promise) => (
+              <li key={promise} className="flex items-center gap-2">
+                <Check />
+                {promise}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="mx-auto mt-6 flex max-w-[760px] flex-col items-center gap-y-1 text-[15px] text-mute sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2">
-          {PROMISES.map((promise, i) => (
-            <li key={promise}>
-              {i > 0 ? (
-                <span aria-hidden="true" className="mr-2 hidden sm:inline">
-                  ·
-                </span>
-              ) : null}
-              {promise}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <StageCarousel />
@@ -65,11 +78,23 @@ export default function HomePage() {
       <section id="services" className={`bg-band ${BAND}`}>
         <div className={WRAP}>
           <h2 className={H2}>Ten services. One booking.</h2>
-          <p className={SUB}>Book any of them online in about two minutes, and see your price before we start.</p>
-          <div className={`${motion.rise} mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3`}>
+          <p className={SUB}>Starting prices are below. Open any service to see what&apos;s included.</p>
+          <div className={`${motion.rise} tile-grid mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-3`}>
             {SERVICES.map((s) => (
               <ServiceCard key={s.slug} service={s} />
             ))}
+            <Link
+              href="/book"
+              className="tile-cta group flex flex-col justify-between gap-6 rounded-tile p-7 text-white sm:col-span-2 md:flex-row md:items-end"
+            >
+              <span>
+                <span className="display block text-[clamp(28px,3vw,36px)]">Book any of them in about two minutes.</span>
+                <span className="mt-2 block max-w-[420px] leading-[1.45] text-[#d3deee]">
+                  Pick a date and a time window. We confirm your price before work starts.
+                </span>
+              </span>
+              <span className="btn-cta flex-none self-start px-6 py-3 text-[17px] md:self-auto">Book a job</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -81,17 +106,17 @@ export default function HomePage() {
       {/* How it works */}
       <section id="how" className={`bg-band ${BAND} scroll-mt-12`}>
         <div className={WRAP}>
-          <h2 className={H2}>Booked in two minutes.</h2>
-          <ol className={`${motion.rise} mt-12 grid gap-5 md:grid-cols-3`}>
-            {STEPS.map((step, i) => (
-              <li key={step} className="flex items-start gap-4 rounded-tile bg-page p-7 md:flex-col md:gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-brand text-[19px] font-semibold text-white"
-                >
+          <h2 className={H2}>How it works.</h2>
+          <ol className={`${motion.rise} mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5`}>
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="tile flex items-start gap-5 p-6 md:flex-col md:gap-4 md:p-7">
+                <span aria-hidden="true" className="display flex-none text-[52px] leading-[0.9] text-brand md:text-[64px]">
                   {i + 1}
                 </span>
-                <span className="text-[21px] font-semibold leading-[1.25] tracking-[-0.01em]">{step}</span>
+                <span>
+                  <span className="block text-[21px] font-semibold leading-[1.2] tracking-[-0.01em]">{title}</span>
+                  <span className="mt-1 block leading-[1.45] text-mute">{text}</span>
+                </span>
               </li>
             ))}
           </ol>
@@ -99,37 +124,32 @@ export default function HomePage() {
       </section>
 
       {/* Business band */}
-      <section className="bg-forest py-[72px] text-white md:py-28">
+      <section className={`on-dark navy-wash ${BAND} text-white`}>
         <div className={WRAP}>
-          <h2 className={H2}>Built for property managers and offices.</h2>
-          <p className={`${SUB} !text-[#b9c9de]`}>
-            Recurring office and clinic cleaning, rental turnovers and grounds care on one schedule and one invoice.
-          </p>
-          <div className={`${motion.rise} mt-12 grid gap-5 md:grid-cols-3`}>
-            {[
-              ["Turnovers", "Haul, clean and wash scheduled together so units are ready to list."],
-              ["Offices and clinics", "Evening crews with checklists, photo reports and clinic-grade disinfection."],
-              ["Grounds", "Lawns and washing in summer, snow clearing in winter."],
-            ].map(([title, text]) => (
-              <div key={title} className="rounded-tile bg-white/[0.08] p-7">
+          <p className={`${motion.rise} eyebrow mb-3 text-center !text-accent`}>For business</p>
+          <h2 className={H2}>Property managers and offices.</h2>
+          <p className={`${SUB} !text-[#c3d0e2]`}>Cleaning, turnovers and grounds care on one schedule and one invoice.</p>
+          <div className={`${motion.rise} mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5`}>
+            {BUSINESS.map(([title, text]) => (
+              <div key={title} className="tile-dark rounded-tile p-7">
                 <h3 className="text-[21px] font-semibold tracking-[-0.01em]">{title}</h3>
-                <p className="mt-2 leading-[1.45] text-[#b9c9de]">{text}</p>
+                <p className="mt-2 leading-[1.45] text-[#c3d0e2]">{text}</p>
               </div>
             ))}
           </div>
           <p className={`${motion.rise} mt-10 text-center`}>
-            <Link href="/book?service=office-cleaning" className="text-[19px] text-mint hover:text-white">
-              Request a business quote ›
+            <Link href="/book?service=office-cleaning" className="btn-ghost-light px-6 py-3 text-[17px]">
+              Request a business quote
             </Link>
           </p>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className={`${WRAP} py-20 text-center md:py-[120px]`}>
-        <h2 className={H2}>Have a job in mind?</h2>
+      <section className={`${WRAP} ${BAND} text-center`}>
+        <h2 className={`${motion.rise} h-section text-center !text-[clamp(40px,6vw,72px)]`}>Have a job in mind?</h2>
         <p className={SUB}>Book now and we&apos;ll confirm your price within one business day.</p>
-        <p className={`${motion.rise} mt-[30px]`}>
+        <p className={`${motion.rise} mt-8`}>
           <Link href="/book" className={PILL}>
             Book a job
           </Link>

@@ -23,37 +23,37 @@ const SLIDES: {
   {
     slug: "junk-removal",
     title: "Point at it. It's gone.",
-    text: "Two people load everything, sort out donations, and quote by trailer space before lifting a thing.",
+    text: "Two people load it all and sort out donations. Quoted by trailer space before we lift a thing.",
     Scene: JunkScene,
   },
   {
     slug: "move-out-cleaning",
     title: "Move-out clean, room by room.",
-    text: "Ovens, fridges, baseboards and glass, checked off with photos so the unit is ready to rent.",
+    text: "Ovens, fridges, baseboards and glass, checked off with photos.",
     Scene: CleaningScene,
   },
   {
     slug: "power-washing",
     title: "Years of grime, gone in an afternoon.",
-    text: "Commercial surface cleaners for streak-free driveways, garage floors, decks and siding.",
+    text: "Driveways, garage floors, decks and siding, washed without streaks.",
     Scene: PowerWashScene,
   },
   {
     slug: "lawn-care",
-    title: "Same crew. Same day. Every week.",
-    text: "Mowing, trimming and edging on a set route from mid-May to mid-September.",
+    title: "Your lawn, on a weekly schedule.",
+    text: "Mowing, trimming and edging on a set route, mid-May to mid-September.",
     Scene: LawnScene,
   },
   {
     slug: "snow-removal",
-    title: "Cleared before the 48-hour rule.",
+    title: "Driveways and walks, cleared.",
     text: "Driveways, walks and steps after every snowfall, with ice melt and a photo when it's done.",
     Scene: SnowScene,
   },
   {
     slug: "holiday-lights",
     title: "Up in fall. Down in January.",
-    text: "Commercial-grade lights on your roofline and trees, taken down and stored by us.",
+    text: "Lights on your roofline and trees. We take them down and store them.",
     Scene: LightsScene,
   },
 ];
@@ -126,9 +126,9 @@ export function StageCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="What each service looks like"
-      className="mx-auto max-w-[1240px] px-6 pb-24 md:pb-28"
+      className="mx-auto max-w-[1240px] px-4 pb-[72px] sm:px-6 md:pb-[104px]"
     >
-      <div className={`${motion.stage} ${motion.grow} overflow-hidden rounded-stage bg-stage text-white`}>
+      <div className={`${motion.stage} ${motion.grow} stage-wash overflow-hidden rounded-[24px] text-white md:rounded-stage`}>
         <div ref={track} onScroll={onScroll} className={`${motion.track} flex snap-x snap-mandatory overflow-x-auto`}>
           {SLIDES.map(({ slug, title, text, Scene }, i) => {
             const service = getService(slug);
@@ -138,26 +138,26 @@ export function StageCarousel() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${SLIDES.length}: ${service?.name}`}
-                className="grid min-w-0 flex-[0_0_100%] snap-start items-center gap-6 px-7 pt-10 md:grid-cols-[1fr_1.25fr] md:gap-10 md:px-14 md:pt-14"
+                className="grid min-w-0 flex-[0_0_100%] snap-start items-center gap-7 px-6 pt-9 md:grid-cols-[1fr_1.25fr] md:gap-10 md:px-14 md:pt-14"
               >
                 <div className="max-w-md">
-                  <p className="text-[15px] font-semibold text-accent">{service?.name}</p>
-                  <h3 className="display mt-2 text-[clamp(28px,3.4vw,44px)] font-semibold leading-[1.08] tracking-[-0.022em]">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">{service?.name}</p>
+                  <h3 className="display mt-3 text-balance text-[clamp(32px,4vw,52px)]">
                     {title}
                   </h3>
-                  <p className="mt-4 text-[17px] leading-[1.45] text-stage-mute">{text}</p>
-                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                    <span className="text-[17px] font-semibold">{service?.priceFrom}</span>
+                  <p className="mt-4 text-[17px] leading-[1.45] text-[#c3cddd]">{text}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link
                       href={`/book?service=${slug}`}
                       tabIndex={i === index ? 0 : -1}
-                      className="text-[17px] text-mint hover:text-white"
+                      className="btn-cta px-5 py-2.5 text-[16px]"
                     >
-                      Book ›
+                      Book<span className="sr-only"> {service?.name.toLowerCase()}</span>
                     </Link>
+                    <span className="text-[17px] font-semibold">{service?.priceFrom}</span>
                   </div>
                 </div>
-                <div className="rounded-[24px] bg-stage-panel p-3 md:p-5">
+                <div className="rounded-[18px] bg-stage-panel p-3 ring-1 ring-white/[0.07] md:rounded-[24px] md:p-5">
                   <Scene playing={playing && i === index} />
                 </div>
               </div>
@@ -165,7 +165,7 @@ export function StageCarousel() {
           })}
         </div>
 
-        <div className="flex items-center justify-center gap-0.5 px-3 pb-[22px] pt-6">
+        <div className="flex items-center justify-center gap-0.5 px-3 pb-5 pt-5 md:pb-6 md:pt-7">
           <button type="button" onClick={() => go(index - 1)} aria-label="Previous service" className={`${ROUND} mr-1`}>
             <svg viewBox="0 0 16 16" width={16} height={16} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M10 3L5 8l5 5" />

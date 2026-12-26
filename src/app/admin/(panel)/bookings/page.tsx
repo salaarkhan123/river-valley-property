@@ -11,8 +11,19 @@ export const metadata = { title: "Bookings" };
 
 type SearchParams = PageProps<"/admin/bookings">["searchParams"];
 
+const PAGE_SIZE = 50;
+// Keeps OFFSET bounded however the URL is edited: 10,000 pages is 500,000 bookings.
+const MAX_PAGE = 10_000;
+
 function first(v: string | string[] | undefined): string {
   return typeof v === "string" ? v : "";
+}
+
+/** Whole number from 1 to MAX_PAGE; anything else is page 1. */
+function parsePage(v: string | string[] | undefined): number {
+  const raw = first(v);
+  if (!/^[1-9]\d{0,8}$/.test(raw)) return 1;
+  return Math.min(Number(raw), MAX_PAGE);
 }
 
 async function BookingList({ searchParams }: { searchParams: SearchParams }) {
@@ -21,6 +32,7 @@ async function BookingList({ searchParams }: { searchParams: SearchParams }) {
   const status = first(params.status);
   const service = first(params.service);
   const q = first(params.q).trim().slice(0, 80);
+  const page = parsePage(params.page);
 
   const filters: SQL[] = [];
   if (isStatus(status)) filters.push(eq(schema.bookings.status, status));
@@ -37,12 +49,28 @@ async function BookingList({ searchParams }: { searchParams: SearchParams }) {
     if (match) filters.push(match);
   }
 
-  const rows = await getDb()
+  // One row more than a page holds says whether an older page exists, without a COUNT(*).
+  const fetched = await getDb()
     .select()
     .from(schema.bookings)
     .where(filters.length ? and(...filters) : undefined)
-    .orderBy(desc(schema.bookings.createdAt))
-    .limit(200);
+    .orderBy(desc(schema.bookings.createdAt), desc(schema.bookings.id))
+    .limit(PAGE_SIZE + 1)
+    .offset((page - 1) * PAGE_SIZE);
+  const hasOlder = fetched.length > PAGE_SIZE;
+  const rows = hasOlder ? fetched.slice(0, PAGE_SIZE) : fetched;
+
+  // Page links keep the filters that are in effect; the filter form has no page field, so filtering returns to page 1.
+  const pageHref = (n: number) => {
+    const sp = new URLSearchParams();
+    if (q) sp.set("q", q);
+    if (isStatus(status)) sp.set("status", status);
+    if (getService(service)) sp.set("service", service);
+    if (n > 1) sp.set("page", String(n));
+    const qs = sp.toString();
+    return qs ? `/admin/bookings?${qs}` : "/admin/bookings";
+  };
+  const firstShown = (page - 1) * PAGE_SIZE + 1;
 
   return (
     <>
@@ -87,9 +115,34 @@ async function BookingList({ searchParams }: { searchParams: SearchParams }) {
         ) : null}
       </form>
       <p className="mt-6 text-sm text-muted">
-        {rows.length === 200 ? "Showing the latest 200" : `${rows.length} booking${rows.length === 1 ? "" : "s"}`}
+        {rows.length === 0
+          ? page > 1
+            ? "No bookings on this page"
+            : "0 bookings"
+          : page === 1 && !hasOlder
+            ? `${rows.length} booking${rows.length === 1 ? "" : "s"}`
+            : `Bookings ${firstShown}–${firstShown + rows.length - 1}, newest first`}
       </p>
-      <BookingTable rows={rows} empty="No bookings match." showPrice />
+      <BookingTable rows={rows} empty={page > 1 ? "No bookings on this page." : "No bookings match."} showPrice />
+      {page > 1 || hasOlder ? (
+        <nav aria-label="Pages" className="mt-4 flex items-center justify-between gap-3 text-sm">
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className="btn-secondary !py-1.5">
+              ← Newer
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="font-medium text-muted">Page {page}</span>
+          {hasOlder ? (
+            <Link href={pageHref(page + 1)} className="btn-secondary !py-1.5">
+              Older →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      ) : null}
     </>
   );
 }

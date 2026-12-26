@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/auth";
 import { formatDate } from "@/lib/dates";
 import { formatMoney, formatPct, jobNumbers, loadedLabourRate } from "@/lib/money";
 import { getService, TIME_WINDOWS } from "@/lib/services";
+import { STATUS_LABEL } from "@/lib/status";
 import { UpdateBookingForm } from "./UpdateBookingForm";
 
 export const metadata = { title: "Booking" };
@@ -21,7 +22,19 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
   const db = getDb();
   const [booking] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, id)).limit(1);
   if (!booking) notFound();
-  const crews = await db.select().from(schema.crews).orderBy(asc(schema.crews.name));
+  const [crews, events] = await Promise.all([
+    db.select().from(schema.crews).orderBy(asc(schema.crews.name)),
+    db
+      .select()
+      .from(schema.bookingEvents)
+      .where(eq(schema.bookingEvents.bookingId, id))
+      .orderBy(asc(schema.bookingEvents.createdAt), asc(schema.bookingEvents.id)),
+  ]);
+  const when = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Edmonton",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 
   const service = getService(booking.serviceSlug);
   const rate = loadedLabourRate();
@@ -119,6 +132,22 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
           <h2 className="font-semibold">Manage job</h2>
           <UpdateBookingForm booking={booking} crews={crews} />
         </section>
+
+        {events.length > 0 && (
+          <section className="rounded-xl border border-line bg-white p-5 xl:col-span-2">
+            <h2 className="font-semibold">History</h2>
+            <ol className="mt-3 space-y-1.5 text-sm">
+              {events.map((e) => (
+                <li key={e.id} className="flex flex-wrap justify-between gap-x-4">
+                  <span>
+                    {e.fromStatus ? `${STATUS_LABEL[e.fromStatus]} → ${STATUS_LABEL[e.toStatus]}` : `Booked (${STATUS_LABEL[e.toStatus]})`}
+                  </span>
+                  <span className="text-muted">{when.format(e.createdAt)}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </div>
     </div>
   );
