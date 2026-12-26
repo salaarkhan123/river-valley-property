@@ -1,4 +1,4 @@
-# River Valley Property Co.
+# River Valley Cleaning & Hauling
 
 Website and booking system for an Edmonton property services company: junk removal, moving help, office and turnover cleaning, power washing, lawn care, windows and gutters, garage cleanouts, snow removal and holiday lights.
 

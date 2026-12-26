@@ -19,7 +19,7 @@ export interface Service {
   short: string;
   description: string;
   includes: string[];
-  /** Display price, e.g. "From $179" */
+  /** Price label shown on the site. Every job is quoted, so this is "Free quote". */
   priceFrom: string;
   priceNote: string;
   /** Months the service runs, 1 = January. Empty = all year. */
@@ -47,8 +47,9 @@ export const SERVICES: Service[] = [
       "Donation and recycling drop-offs",
       "Sweep-up after loading",
     ],
-    priceFrom: "From $179",
-    priceNote: "Quarter load. Single items from $99.",
+    priceFrom: "Free quote",
+    priceNote:
+      "Priced by the trailer space you fill. Text a photo for a quick answer.",
     months: [],
     sizeOptions: [
       "Single item",
@@ -77,8 +78,8 @@ export const SERVICES: Service[] = [
       "Furniture disassembly on request",
       "Junk haul-away as an add-on",
     ],
-    priceFrom: "$90/hr",
-    priceNote: "Two movers, two-hour minimum.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by the hour for two movers.",
     months: [],
     sizeOptions: [
       "Studio or 1-bedroom",
@@ -100,13 +101,14 @@ export const SERVICES: Service[] = [
     description:
       "Scheduled cleaning for offices, clinics and dental practices, with a checklist and photos after every visit.",
     includes: [
+      "Eco-friendly cleaning products",
       "Evening or weekend visits",
       "Checklist and photos every visit",
       "Exam rooms disinfected",
       "One point of contact",
     ],
-    priceFrom: "Custom quote",
-    priceNote: "Typically $0.10–0.25 per sq ft per visit.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by floor area and how often we come.",
     months: [],
     sizeOptions: [
       "Under 2,000 sq ft",
@@ -128,13 +130,14 @@ export const SERVICES: Service[] = [
     description:
       "For tenants, landlords, property managers and rental hosts. Every room deep cleaned, with a photo checklist.",
     includes: [
+      "Eco-friendly cleaning products",
       "Kitchen, including oven and fridge",
       "Bathrooms, baseboards, walls and floors",
       "Photo checklist for every room",
       "Junk removal or carpet shampoo as add-ons",
     ],
-    priceFrom: "From $300",
-    priceNote: "One-bedroom unit. Larger homes quoted by size.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by the size of the unit.",
     months: [],
     sizeOptions: [
       "Studio or 1-bedroom",
@@ -161,8 +164,8 @@ export const SERVICES: Service[] = [
       "Oil stain treatment",
       "Windows and walkways rinsed",
     ],
-    priceFrom: "From $120",
-    priceNote: "Driveways. House exteriors from $250.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by the surface and its size.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Driveway",
@@ -190,8 +193,8 @@ export const SERVICES: Service[] = [
       "Same day each week",
       "Spring and fall cleanups",
     ],
-    priceFrom: "From $45/cut",
-    priceNote: "Standard city lot, weekly plan.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by lot size, per cut or per month.",
     months: [5, 6, 7, 8, 9],
     sizeOptions: [
       "Weekly plan",
@@ -218,8 +221,8 @@ export const SERVICES: Service[] = [
       "Gutters cleared and downspouts flushed",
       "Before and after photos",
     ],
-    priceFrom: "From $130",
-    priceNote: "Windows. Gutters from $100.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by window count and roofline.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Windows, exterior",
@@ -228,8 +231,7 @@ export const SERVICES: Service[] = [
       "Windows and gutters",
     ],
     sizeLabel: "Service",
-    detailsPrompt:
-      "Storeys, rough window count and roof access.",
+    detailsPrompt: "Storeys, rough window count and roof access.",
     targetMargin: 0.55,
     businessFriendly: true,
   },
@@ -246,8 +248,8 @@ export const SERVICES: Service[] = [
       "Floor power wash",
       "Shelving reorganized on request",
     ],
-    priceFrom: "From $350",
-    priceNote: "Single garage with a half load of junk.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by garage size and how much goes.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: ["Single garage", "Double garage", "Triple or oversized"],
     sizeLabel: "Garage size",
@@ -268,8 +270,8 @@ export const SERVICES: Service[] = [
       "Ice melt on walkways",
       "Photo after each visit",
     ],
-    priceFrom: "From $200/month",
-    priceNote: "Standard driveway and walks.",
+    priceFrom: "Free quote",
+    priceNote: "Priced per month by driveway and walks.",
     months: [11, 12, 1, 2, 3],
     sizeOptions: [
       "Sidewalks only",
@@ -278,8 +280,7 @@ export const SERVICES: Service[] = [
       "Commercial lot",
     ],
     sizeLabel: "Property",
-    detailsPrompt:
-      "Corner lot? Back lane? Any steps, ramps or areas to avoid?",
+    detailsPrompt: "Corner lot? Back lane? Any steps, ramps or areas to avoid?",
     targetMargin: 0.35,
     businessFriendly: true,
   },
@@ -296,8 +297,8 @@ export const SERVICES: Service[] = [
       "Repairs during the season",
       "January takedown and storage",
     ],
-    priceFrom: "From $450",
-    priceNote: "Standard roofline. Takedown included.",
+    priceFrom: "Free quote",
+    priceNote: "Priced by roofline. Takedown included.",
     months: [9, 10, 11, 12, 1],
     sizeOptions: [
       "Bungalow roofline",

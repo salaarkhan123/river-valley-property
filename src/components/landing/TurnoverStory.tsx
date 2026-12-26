@@ -96,7 +96,7 @@ export function TurnoverStory() {
         <div className="mx-auto grid w-full max-w-[1080px] items-center gap-10 px-6 md:grid-cols-[1fr_1.2fr] md:gap-14">
           <div>
             <p className="eyebrow">For property managers</p>
-            <h2 className="h-section mt-3 md:!text-[clamp(32px,4vw,48px)]">
+            <h2 className="h-section mt-3 md:!text-[clamp(25px,3.1vw,37px)]">
               <span className="block md:whitespace-nowrap">A whole turnover.</span> <span className="block text-brand">One booking.</span>
             </h2>
             <ol className="mt-8 space-y-5">

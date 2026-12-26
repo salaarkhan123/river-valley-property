@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/oswald";
+import "@fontsource-variable/inter-tight";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "River Valley Property Co. | Edmonton property services",
-    template: "%s | River Valley Property Co.",
+    default: "River Valley Cleaning & Hauling | Edmonton cleaning, hauling and outdoor work",
+    template: "%s | River Valley Cleaning & Hauling",
   },
   description:
     "Junk removal, moving help, cleaning, power washing, lawn care, windows and gutters, snow removal and holiday lights across Edmonton.",

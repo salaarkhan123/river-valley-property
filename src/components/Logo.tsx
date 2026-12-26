@@ -8,7 +8,7 @@ export function Logo({ compact = false, className = "" }: { compact?: boolean; c
       </svg>
       <span className={`whitespace-nowrap font-semibold tracking-[-0.01em] text-ink ${compact ? "text-[15px]" : "text-[17px]"}`}>
         River Valley
-        <span className={`font-normal text-mute ${compact ? "hidden sm:inline" : ""}`}> Property Co.</span>
+        <span className={`font-normal text-mute ${compact ? "hidden sm:inline" : ""}`}> Cleaning &amp; Hauling</span>
       </span>
     </span>
   );

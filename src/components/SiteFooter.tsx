@@ -6,7 +6,7 @@ export function SiteFooter({ phone, email }: { phone?: string; email?: string })
     <footer className="mt-auto bg-band text-[13px] text-mute">
       <div className="mx-auto max-w-[1080px] px-6 py-10">
         <p className="border-b border-rule pb-4">
-          Prices on this site are starting points. Your price is confirmed before any work starts.
+          Every job is quoted free. Your price is confirmed before any work starts.
         </p>
         <div className="grid grid-cols-2 gap-8 py-8 md:grid-cols-5">
           {SERVICE_GROUPS.map((group) => (
@@ -42,14 +42,14 @@ export function SiteFooter({ phone, email }: { phone?: string; email?: string })
               ) : null}
               <li>
                 <Link href="/book" className="hover:text-ink hover:underline">
-                  Book a job
+                  Get a free quote
                 </Link>
               </li>
             </ul>
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-2 border-t border-rule pt-4">
-          <span>River Valley Property Co. · Edmonton, Alberta</span>
+          <span>River Valley Cleaning & Hauling · Edmonton, Alberta</span>
           <span>Edmonton · St. Albert · Sherwood Park · Spruce Grove</span>
         </div>
       </div>

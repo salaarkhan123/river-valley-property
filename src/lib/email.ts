@@ -29,12 +29,12 @@ export async function sendBookingEmails(booking: Booking): Promise<void> {
 
   const customerHtml = `
     <p>Hi ${name},</p>
-    <p>Thanks for booking <strong>${escapeHtml(serviceName)}</strong> with River Valley Property Co.
+    <p>Thanks for booking <strong>${escapeHtml(serviceName)}</strong> with River Valley Cleaning & Hauling
     Your reference is <strong>${escapeHtml(booking.reference)}</strong>.</p>
     <p>We'll confirm your date, time window and price within one business day.
     Requested date: ${escapeHtml(booking.preferredDate)}.</p>
     <p>Reply to this email if anything changes.</p>
-    <p>River Valley Property Co.</p>`;
+    <p>River Valley Cleaning & Hauling</p>`;
 
   const ownerHtml = `
     <p><strong>New booking ${escapeHtml(booking.reference)}</strong></p>

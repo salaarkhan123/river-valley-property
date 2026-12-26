@@ -6,13 +6,13 @@ import { seasonLabel, SERVICE_GROUPS, SERVICES } from "@/lib/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Every River Valley Property Co. service with starting prices and seasons.",
+    "Every River Valley Cleaning & Hauling service with starting prices and seasons.",
 };
 
 export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-[1080px] px-4 pb-20 pt-14 sm:px-6 md:pb-24 md:pt-20">
-      <h1 className={`${motion.heroIn} text-center text-[clamp(40px,6vw,72px)]`}>
+      <h1 className={`${motion.heroIn} text-center text-[clamp(31px,4.6vw,55px)]`}>
         Compare services.
       </h1>
       <p className={`${motion.heroIn2} mx-auto mt-4 max-w-[520px] text-center text-[19px] leading-[1.4] text-mute md:text-[21px]`}>
@@ -31,7 +31,7 @@ export default function ServicesPage() {
               <th scope="col" className="hidden px-6 py-3.5 font-semibold md:table-cell">Season</th>
               <th scope="col" className="px-3 py-3.5 font-semibold sm:px-6">
                 <span className="md:hidden">From</span>
-                <span className="hidden md:inline">Starting price</span>
+                <span className="hidden md:inline">Price</span>
               </th>
               <th scope="col" className="px-4 py-3.5 sm:px-6">
                 <span className="sr-only">Book</span>

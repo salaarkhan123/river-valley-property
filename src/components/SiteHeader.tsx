@@ -16,7 +16,7 @@ export function SiteHeader({ phone }: { phone?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex h-12 max-w-[1080px] items-center gap-x-2.5 px-6 text-sm">
-        <Link href="/" aria-label="River Valley Property Co. home" className="mr-auto">
+        <Link href="/" aria-label="River Valley Cleaning & Hauling home" className="mr-auto">
           <Logo compact />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-x-7">
@@ -43,7 +43,7 @@ export function SiteHeader({ phone }: { phone?: string }) {
             href="/book"
             className="btn-cta whitespace-nowrap px-4 py-1.5"
           >
-            Book a job
+            Free quote
           </Link>
         </nav>
       </div>

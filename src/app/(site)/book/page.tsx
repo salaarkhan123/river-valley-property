@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BookingForm } from "./BookingForm";
 
 export const metadata: Metadata = {
-  title: "Book a job",
+  title: "Get a free quote",
   description: "Book junk removal, cleaning, moving help or outdoor work in Edmonton.",
 };
 
@@ -12,7 +12,7 @@ export default function BookPage() {
   return (
     <div className="mx-auto grid max-w-[1080px] gap-10 px-5 pb-20 pt-10 sm:px-6 md:grid-cols-[1.6fr_1fr] md:gap-12 md:pb-24 md:pt-14">
       <div>
-        <h1 className="text-[clamp(36px,5vw,56px)] text-ink">Book a job</h1>
+        <h1 className="text-[clamp(28px,3.9vw,43px)] text-ink">Get a free quote</h1>
         <p className="mt-3 text-[17px] text-mute md:text-[19px]">
           Two minutes. Nothing is charged now.
         </p>
@@ -23,7 +23,7 @@ export default function BookPage() {
         </div>
       </div>
       <aside className="h-fit rounded-tile bg-band p-6 text-[15px] ring-1 ring-rule sm:p-7 md:sticky md:top-20">
-        <h2 className="text-[22px] text-ink">What happens next</h2>
+        <h2 className="text-[17px] text-ink">What happens next</h2>
         <ol className="mt-5 space-y-4 text-ink">
           {[
             "We email your booking reference.",

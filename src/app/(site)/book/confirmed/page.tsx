@@ -36,7 +36,7 @@ export default function ConfirmedPage(props: PageProps<"/book/confirmed">) {
             />
           </svg>
         </div>
-        <h1 className="mt-6 text-[clamp(34px,5vw,48px)] text-ink">Booking received</h1>
+        <h1 className="mt-6 text-[clamp(26px,3.9vw,37px)] text-ink">Booking received</h1>
         <p className="mx-auto mt-4 max-w-[420px] text-[17px] leading-[1.45] text-ink">
           We&apos;ll confirm your date, time window and price within one
           business day. A copy is in your email.

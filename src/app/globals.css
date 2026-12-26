@@ -41,7 +41,7 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Inter Variable", system-ui, "Helvetica Neue", sans-serif;
   --font-serif: var(--font-sans);
-  --font-display: "Oswald Variable", "Arial Narrow", Impact, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
 
   --radius-tile: 18px;
   --radius-stage: 32px;
@@ -158,10 +158,10 @@
 /* Big condensed headlines on the public site (unlayered so it wins over tracking utilities). */
 .site :is(h1, h2, .display) {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.004em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 .btn-cta {
@@ -196,7 +196,7 @@ a:hover > .btn-cta {
 /* ---------- Public homepage ---------- */
 
 .site .h-section {
-  font-size: clamp(34px, 4.8vw, 56px);
+  font-size: clamp(27px, 3.7vw, 43px);
   text-wrap: balance;
 }
 

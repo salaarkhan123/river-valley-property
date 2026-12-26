@@ -21,7 +21,7 @@ const STEPS = ["Service", "When & where", "Your details"] as const;
 const FIELD =
   "input mt-1.5 focus:shadow-[0_0_0_4px_rgb(29_78_137/0.16)]! aria-[invalid=true]:bg-danger-50/50";
 const LABEL = "text-[15px] font-semibold text-ink";
-const LEGEND = "display text-[26px] text-ink md:text-[30px]";
+const LEGEND = "display text-[20px] text-ink md:text-[23px]";
 
 const STEP_FIELDS: Record<number, string[]> = {
   0: ["serviceSlug", "sizeOption", "details"],
@@ -472,7 +472,7 @@ export function BookingForm() {
           </button>
         ) : (
           <button key="submit" type="submit" disabled={pending} className="btn-cta flex-1 px-7 py-3.5 text-center text-[17px] shadow-[0_10px_24px_-12px_rgb(242_181_68/0.9)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:min-w-[180px]">
-            {pending ? "Sending…" : "Request booking"}
+            {pending ? "Sending…" : "Request my quote"}
           </button>
         )}
       </div>

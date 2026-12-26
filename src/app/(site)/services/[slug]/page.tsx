@@ -36,7 +36,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           </span>
         </div>
         <p className={`${motion.heroIn} mt-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand`}>{service.group}</p>
-        <h1 className={`${motion.heroIn2} mx-auto mt-3 max-w-[860px] text-[clamp(40px,6vw,72px)]`}>
+        <h1 className={`${motion.heroIn2} mx-auto mt-3 max-w-[860px] text-[clamp(31px,4.6vw,55px)]`}>
           {service.name}
         </h1>
         <p className={`${motion.heroIn3} mx-auto mt-5 max-w-[600px] text-[19px] leading-[1.42] text-mute md:text-[21px]`}>
@@ -47,7 +47,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             href={`/book?service=${service.slug}`}
             className="btn-cta px-7 py-3.5 text-[17px] shadow-[0_10px_24px_-12px_rgb(242_181_68/0.9)]"
           >
-            Book {service.name.toLowerCase()}
+            Get a free quote
           </Link>
           <Link href="/services" className="link-more text-[17px]">
             Compare services ›
@@ -58,7 +58,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <section className="bg-band py-14 md:py-20">
         <div className="mx-auto grid max-w-[1080px] gap-5 px-6 md:grid-cols-3">
           <div className={`${motion.rise} rounded-tile bg-page p-6 shadow-[0_1px_2px_rgb(12_35_64/0.05)] ring-1 ring-rule sm:p-8 md:col-span-2`}>
-            <h2 className="text-[28px] md:text-[32px]">What&apos;s included</h2>
+            <h2 className="text-[22px] md:text-[25px]">What&apos;s included</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {service.includes.map((item) => (
                 <li key={item} className="flex items-start gap-3 rounded-[14px] bg-band px-4 py-4 text-[16px] font-medium leading-[1.35] text-ink">
@@ -73,8 +73,8 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             </ul>
           </div>
           <div className={`${motion.rise} flex flex-col rounded-tile bg-forest p-6 text-white shadow-[0_24px_48px_-28px_rgb(12_35_64/0.7)] sm:p-8`}>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">Starting price</p>
-            <p className="display mt-3 text-[44px] md:text-[48px]">{service.priceFrom}</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">Pricing</p>
+            <p className="display mt-3 text-[34px] md:text-[37px]">{service.priceFrom}</p>
             <p className="mt-3 text-[15px] leading-[1.4] text-white/80">{service.priceNote}</p>
             <dl className="mt-6 space-y-3 border-t border-white/15 pt-5 text-[15px]">
               <div className="flex justify-between gap-4">
@@ -93,7 +93,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
       {related.length > 0 ? (
         <section className="mx-auto max-w-[1080px] px-6 py-14 md:py-20">
-          <h2 className={`${motion.rise} text-center text-[clamp(28px,3.4vw,40px)]`}>
+          <h2 className={`${motion.rise} text-center text-[clamp(22px,2.6vw,31px)]`}>
             Often booked together.
           </h2>
           <div
