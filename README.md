@@ -49,6 +49,8 @@ Postgres, with the schema in `src/db/schema.ts` and every change recorded as a n
 3. For anything Drizzle can't express (triggers, functions, data fixes), run `npx drizzle-kit generate --custom --name what_changed` and write the SQL by hand.
 4. Run `npm run db:migrate`. Never edit a migration that has already been applied to production; add a new one.
 
+On Vercel, pending migrations are applied automatically at the start of every build (`scripts/migrate-on-deploy.mjs`), including preview builds, which share the production database. If one fails, the build fails and the previous version stays live.
+
 CI fails if the schema and the migrations disagree, or if the migrations don't apply to an empty database.
 
 **What the database guarantees on its own**
