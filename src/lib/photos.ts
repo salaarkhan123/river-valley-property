@@ -19,14 +19,15 @@ export const HERO_PHOTO: Photo = {
 };
 
 export const SERVICE_PHOTOS: Partial<Record<ServiceSlug, Photo>> = {
-  "junk-removal": { id: "1722927621756-6030e4191867", alt: "Junk piled in front of a garage, ready to haul", credit: "Tsai Derek" },
-  "moving-help": { id: "1694715669993-ea0022b470f7", alt: "A mover unloading boxes from a van", credit: "Richard Stachmann" },
-  "office-cleaning": { id: "1781637590564-01c65dbf2039", alt: "A cleaner vacuuming an office floor", credit: "web seo" },
-  "move-out-cleaning": { id: "1757387240036-d7eb9b096c40", alt: "A bright, clean kitchen", credit: "Clay Banks" },
-  "power-washing": { id: "1677956787377-a0f32c0974af", alt: "A worker using a pressure washer", credit: "Adrian Raudaschl" },
+  "junk-removal": { id: "1781425009053-2baffa997d8c", alt: "A white pickup truck loaded high with black garbage bags", credit: "iridial" },
+  "moving-help": { id: "1758523670991-ee93bc48d81d", alt: "A couple carrying moving boxes into a new home", credit: "Vitaly Gariev" },
+  "office-cleaning": { id: "1627905646269-7f034dcc5738", alt: "Gloved hands wiping a desk with a spray bottle and cloth", credit: "Towfiqu barbhuiya" },
+  "move-out-cleaning": { id: "1757387240036-d7eb9b096c40", alt: "A bright, clean kitchen with white cabinets", credit: "Clay Banks" },
   "lawn-care": { id: "1734303023491-db8037a21f09", alt: "A lawn being mowed", credit: "Michael Smith" },
-  "garage-cleanout": { id: "1670175035057-eec020c03eb9", alt: "Old items piled outside a house", credit: "Jackson Wilson" },
+  "windows-gutters": { id: "1797323111122-e28dab83f8cc", alt: "A person cleaning a glass panel with a squeegee", credit: "Andreas Conrad" },
+  "garage-cleanout": { id: "1726929219819-b90904f9d329", alt: "A cluttered garage packed with stored items", credit: "Clay Banks" },
   "snow-removal": { id: "1576029765637-2931132ba2d4", alt: "Snow being cleared with a snow blower", credit: "Victor Figueroa" },
+  "holiday-lights": { id: "1796315299192-e423b61608b9", alt: "A house trimmed with string lights on a snowy night", credit: "Allen Boguslavsky" },
 };
 
 export function photoUrl(photo: Photo, width: number, height: number): string {
