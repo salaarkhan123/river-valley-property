@@ -2,17 +2,14 @@ import { StockPhoto } from "@/components/StockPhoto";
 import { HERO_PHOTO } from "@/lib/photos";
 import Link from "next/link";
 import motion from "@/components/motion.module.css";
-import { ServiceCard } from "@/components/ServiceCard";
-import { Seasons } from "@/components/landing/Seasons";
-import { StageCarousel } from "@/components/landing/StageCarousel";
-import { TurnoverStory } from "@/components/landing/TurnoverStory";
-import { SERVICES } from "@/lib/services";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { SERVICE_GROUPS, SERVICES } from "@/lib/services";
 
 const WRAP = "mx-auto max-w-[1080px] px-6";
 const H2 = `${motion.rise} h-section text-center`;
 const SUB = `${motion.rise} sub-section mx-auto mt-4 max-w-[560px] text-center`;
 const PILL = "btn-cta px-7 py-3.5 text-[17px]";
-const BAND = "py-[72px] md:py-[104px]";
+const BAND = "py-14 md:py-20";
 
 const PROMISES = [
   "Free quote on every job",
@@ -21,18 +18,9 @@ const PROMISES = [
 ];
 
 const STEPS: [string, string][] = [
-  ["Book", "Pick a service, a date and a time window."],
+  ["Request", "Pick a service, a date and a time window."],
   ["Quote", "We reply with your price within one business day."],
   ["Done", "The crew arrives, finishes, and sends photos."],
-];
-
-const BUSINESS: [string, string][] = [
-  [
-    "Turnovers",
-    "Haul, clean and wash scheduled together so units are ready to list.",
-  ],
-  ["Offices and clinics", "Evening crews with checklists and photo reports."],
-  ["Grounds", "Lawns and washing in summer, snow clearing in winter."],
 ];
 
 function Check() {
@@ -60,119 +48,116 @@ function Check() {
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero: words on the left, photo on the right */}
       <section className="hero-wash">
         <div
-          className={`${WRAP} pb-12 pt-14 text-center md:pb-16 md:pt-[88px]`}
+          className={`${WRAP} grid items-center gap-10 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-12`}
         >
-          <p className={`${motion.heroIn} eyebrow mb-4`}>
-            Edmonton cleaning &amp; hauling
-          </p>
-          <h1
-            className={`${motion.heroIn2} mx-auto text-[clamp(35px,6.5vw,74px)] leading-[0.98]`}
-          >
-            <span className="block">One local crew.</span>
-            <span className="block text-brand">Ten services.</span>
-          </h1>
-          <p
-            className={`${motion.heroIn3} mx-auto mt-5 max-w-[520px] text-balance text-[clamp(18px,1.9vw,22px)] leading-[1.4] text-ink/75`}
-          >
-            Hauling, cleaning and outdoor work for homes, rentals and offices.
-          </p>
-          <div
-            className={`${motion.heroIn3} mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2`}
-          >
-            <Link href="/book" className={PILL}>
-              Get a free quote
-            </Link>
-            <Link
-              href="/services"
-              className="link-more py-3 text-[17px] font-medium"
+          <div className="text-center lg:text-left">
+            <p className={`${motion.heroIn} eyebrow mb-4`}>
+              Edmonton cleaning &amp; hauling
+            </p>
+            <h1
+              className={`${motion.heroIn2} text-[clamp(36px,5.4vw,64px)] leading-[1]`}
             >
-              See every service ›
-            </Link>
+              <span className="block">One local crew.</span>
+              <span className="block text-brand">Ten services.</span>
+            </h1>
+            <p
+              className={`${motion.heroIn3} mx-auto mt-5 max-w-[460px] text-balance text-[clamp(18px,1.7vw,21px)] leading-[1.4] text-ink/75 lg:mx-0`}
+            >
+              Hauling, cleaning and outdoor work for homes, rentals and offices.
+            </p>
+            <div
+              className={`${motion.heroIn3} mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 lg:justify-start`}
+            >
+              <Link href="/book" className={PILL}>
+                Get a free quote
+              </Link>
+              <Link
+                href="/services"
+                className="link-more py-3 text-[17px] font-medium"
+              >
+                See every service ›
+              </Link>
+            </div>
+            <ul
+              className={`${motion.heroIn3} mx-auto mt-7 flex w-fit flex-col gap-y-2 text-left text-[15px] font-medium text-ink lg:mx-0`}
+            >
+              {PROMISES.map((promise) => (
+                <li key={promise} className="flex items-center gap-2">
+                  <Check />
+                  {promise}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul
-            className={`${motion.heroIn3} mx-auto mt-8 flex w-fit flex-col gap-y-2 text-left text-[15px] font-medium text-ink sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6`}
-          >
-            {PROMISES.map((promise) => (
-              <li key={promise} className="flex items-center gap-2">
-                <Check />
-                {promise}
-              </li>
-            ))}
-          </ul>
           <StockPhoto
             photo={HERO_PHOTO}
-            width={1080}
-            height={520}
+            width={720}
+            height={600}
             eager
-            className={`${motion.heroIn3} mx-auto mt-12 aspect-[4/3] w-full rounded-stage shadow-[0_40px_80px_-48px_rgb(20_61_40/0.55)] sm:aspect-[1080/520]`}
+            className={`${motion.heroIn3} aspect-[16/11] w-full rounded-stage shadow-[0_40px_80px_-48px_rgb(20_61_40/0.55)] lg:aspect-[6/5]`}
           />
         </div>
       </section>
 
-      <StageCarousel />
-
-      {/* Services */}
+      {/* Services: every service on one screen, grouped */}
       <section id="services" className={`bg-band ${BAND}`}>
         <div className={WRAP}>
-          <h2 className={H2}>Ten services. One booking.</h2>
-          <p className={SUB}>
-            Every job gets a free quote. Open any service to see what&apos;s
-            included.
-          </p>
+          <h2 className={H2}>What we do.</h2>
+          <p className={SUB}>Every job gets a free quote.</p>
           <div
-            className={`${motion.rise} tile-grid mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-3`}
+            className={`${motion.rise} mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4`}
           >
-            {SERVICES.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
+            {SERVICE_GROUPS.map((group) => (
+              <div key={group} className="tile p-5">
+                <h3 className="eyebrow !text-brand">{group}</h3>
+                <ul className="mt-3 divide-y divide-rule">
+                  {SERVICES.filter((s) => s.group === group).map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        href={`/services/${s.slug}`}
+                        className="group flex min-h-12 items-center gap-3 py-2.5 text-[16px] font-medium leading-tight text-ink hover:text-brand"
+                      >
+                        <ServiceIcon slug={s.slug} size={28} />
+                        <span className="flex-1">{s.name}</span>
+                        <span
+                          aria-hidden="true"
+                          className="text-mute transition-transform group-hover:translate-x-0.5 group-hover:text-brand"
+                        >
+                          ›
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-            <Link
-              href="/book"
-              className="tile-cta group flex flex-col justify-between gap-6 rounded-tile p-7 text-white sm:col-span-2 md:flex-row md:items-end"
-            >
-              <span>
-                <span className="display block text-[clamp(22px,2.3vw,28px)]">
-                  Tell us the job. Get a price.
-                </span>
-                <span className="mt-2 block max-w-[420px] leading-[1.45] text-[#d3e6da]">
-                  Send the details and a date. We reply with your price before
-                  any work starts.
-                </span>
-              </span>
-              <span className="btn-cta flex-none self-start px-6 py-3 text-[17px] md:self-auto">
-                Get a free quote
-              </span>
-            </Link>
           </div>
         </div>
       </section>
 
-      <TurnoverStory />
-
-      <Seasons />
-
       {/* How it works */}
-      <section id="how" className={`bg-band ${BAND} scroll-mt-12`}>
+      <section id="how" className={`${BAND} scroll-mt-12`}>
         <div className={WRAP}>
           <h2 className={H2}>How it works.</h2>
           <ol
-            className={`${motion.rise} mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5`}
+            className={`${motion.rise} mt-9 grid gap-4 md:grid-cols-3 md:gap-5`}
           >
             {STEPS.map(([title, text], i) => (
               <li
                 key={title}
-                className="tile flex items-start gap-5 p-6 md:flex-col md:gap-4 md:p-7"
+                className="flex items-start gap-4 rounded-tile bg-band p-6"
               >
                 <span
                   aria-hidden="true"
-                  className="display flex-none text-[40px] leading-[0.9] text-brand md:text-[49px]"
+                  className="display flex-none text-[36px] leading-[0.9] text-brand"
                 >
                   {i + 1}
                 </span>
                 <span>
-                  <span className="block text-[21px] font-semibold leading-[1.2] tracking-[-0.01em]">
+                  <span className="block text-[19px] font-semibold leading-[1.2] tracking-[-0.01em]">
                     {title}
                   </span>
                   <span className="mt-1 block leading-[1.45] text-mute">
@@ -185,56 +170,40 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Business band */}
-      <section className={`on-dark navy-wash ${BAND} text-white`}>
+      {/* Quote: one closing band, with a line for business customers */}
+      <section
+        id="business"
+        className={`on-dark navy-wash ${BAND} scroll-mt-12 text-center text-white`}
+      >
         <div className={WRAP}>
-          <p className={`${motion.rise} eyebrow mb-3 text-center !text-accent`}>
-            For business
+          <h2 className={H2}>Have a job in mind?</h2>
+          <p className={`${SUB} !text-[#d3e6da]`}>
+            Send the details and we&apos;ll reply with a price within one
+            business day.
           </p>
-          <h2 className={H2}>Property managers and offices.</h2>
-          <p className={`${SUB} !text-[#c3d0e2]`}>
-            Cleaning, turnovers and grounds care on one schedule and one
-            invoice.
-          </p>
-          <div
-            className={`${motion.rise} mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5`}
+          <p
+            className={`${motion.rise} mt-8 flex flex-wrap items-center justify-center gap-4`}
           >
-            {BUSINESS.map(([title, text]) => (
-              <div key={title} className="tile-dark rounded-tile p-7">
-                <h3 className="text-[21px] font-semibold tracking-[-0.01em]">
-                  {title}
-                </h3>
-                <p className="mt-2 leading-[1.45] text-[#c3d0e2]">{text}</p>
-              </div>
-            ))}
-          </div>
-          <p className={`${motion.rise} mt-10 text-center`}>
+            <Link
+              href="/book"
+              className="btn-ghost-light bg-white px-7 py-3.5 text-[17px] font-semibold !text-forest"
+            >
+              Get a free quote
+            </Link>
+          </p>
+          <p
+            className={`${motion.rise} mx-auto mt-8 max-w-[560px] text-[15px] leading-[1.5] text-[#d3e6da]`}
+          >
+            Property managers and offices: cleaning, turnovers and grounds care
+            on one schedule and one invoice.{" "}
             <Link
               href="/book?service=office-cleaning"
-              className="btn-ghost-light px-6 py-3 text-[17px]"
+              className="font-semibold text-white underline underline-offset-4"
             >
               Request a business quote
             </Link>
           </p>
         </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className={`${WRAP} ${BAND} text-center`}>
-        <h2
-          className={`${motion.rise} h-section text-center !text-[clamp(31px,4.6vw,55px)]`}
-        >
-          Have a job in mind?
-        </h2>
-        <p className={SUB}>
-          Send the details and we&apos;ll reply with a price within one business
-          day.
-        </p>
-        <p className={`${motion.rise} mt-8`}>
-          <Link href="/book" className={PILL}>
-            Get a free quote
-          </Link>
-        </p>
       </section>
     </>
   );

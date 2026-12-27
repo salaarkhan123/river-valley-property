@@ -18,12 +18,13 @@ export function ServiceCard({ service }: { service: Service }) {
           height={400}
           className="aspect-[16/10] w-full"
         />
-      ) : (
-        <div className="flex aspect-[16/10] w-full items-center justify-center bg-band">
-          <ServiceIcon slug={service.slug} size={64} />
-        </div>
-      )}
+      ) : null}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
+        {photo ? null : (
+          <span className="mb-4 block">
+            <ServiceIcon slug={service.slug} />
+          </span>
+        )}
         <h3 className="text-[21px] font-semibold leading-[1.2] tracking-[-0.01em] text-ink">
           {service.name}
         </h3>
