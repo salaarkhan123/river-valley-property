@@ -47,8 +47,8 @@ export const SERVICES: Service[] = [
       "Donation and recycling drop-offs",
       "Sweep-up after loading",
     ],
-    priceFrom: "From $179",
-    priceNote: "Quarter load. Single items from $99.",
+    priceFrom: "From $99",
+    priceNote: "Single item. Quarter load from $199.",
     months: [],
     sizeOptions: [
       "Single item",
@@ -135,7 +135,7 @@ export const SERVICES: Service[] = [
       "Photo checklist for every room",
       "Junk removal or carpet shampoo as add-ons",
     ],
-    priceFrom: "From $300",
+    priceFrom: "From $275",
     priceNote: "One-bedroom unit. Larger homes quoted by size.",
     months: [],
     sizeOptions: [
@@ -163,8 +163,8 @@ export const SERVICES: Service[] = [
       "Oil stain treatment",
       "Windows and walkways rinsed",
     ],
-    priceFrom: "From $120",
-    priceNote: "Driveways. House exteriors from $250.",
+    priceFrom: "From $175",
+    priceNote: "Driveways. House exteriors from $349.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Driveway",
@@ -192,7 +192,7 @@ export const SERVICES: Service[] = [
       "Same day each week",
       "Spring and fall cleanups",
     ],
-    priceFrom: "From $45/cut",
+    priceFrom: "From $40/cut",
     priceNote: "Standard city lot, weekly plan.",
     months: [5, 6, 7, 8, 9],
     sizeOptions: [
@@ -220,8 +220,8 @@ export const SERVICES: Service[] = [
       "Gutters cleared and downspouts flushed",
       "Before and after photos",
     ],
-    priceFrom: "From $130",
-    priceNote: "Windows. Gutters from $100.",
+    priceFrom: "From $169",
+    priceNote: "Outside windows on a bungalow. Gutters from $169.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Windows, exterior",
@@ -269,7 +269,7 @@ export const SERVICES: Service[] = [
       "Ice melt on walkways",
       "Photo after each visit",
     ],
-    priceFrom: "From $200/month",
+    priceFrom: "From $210/month",
     priceNote: "Standard driveway and walks.",
     months: [11, 12, 1, 2, 3],
     sizeOptions: [
@@ -296,7 +296,7 @@ export const SERVICES: Service[] = [
       "Repairs during the season",
       "January takedown and storage",
     ],
-    priceFrom: "From $450",
+    priceFrom: "From $500",
     priceNote: "Standard roofline. Takedown included.",
     months: [9, 10, 11, 12, 1],
     sizeOptions: [
