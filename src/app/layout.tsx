@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
+import "@fontsource/archivo-black/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

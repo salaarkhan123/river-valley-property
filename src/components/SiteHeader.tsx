@@ -14,7 +14,7 @@ export function SiteHeader({ phone }: { phone?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-12 max-w-[1080px] items-center gap-x-2.5 px-6 text-sm">
+      <div className="mx-auto flex h-14 max-w-[1080px] items-center gap-x-2.5 px-6 text-sm">
         <Link href="/" aria-label="River Valley Cleaning & Hauling home" className="mr-auto">
           <Logo compact />
         </Link>

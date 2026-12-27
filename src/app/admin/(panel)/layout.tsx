@@ -18,7 +18,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
       <aside className="border-b border-line bg-white md:w-60 md:shrink-0 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-5 py-4 md:block">
           <Link href="/admin" aria-label="Admin overview">
-            <Logo />
+            <Logo stacked />
           </Link>
           <form action={logout} className="md:hidden">
             <button className="text-sm font-medium text-muted hover:text-ink">Sign out</button>

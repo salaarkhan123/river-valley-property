@@ -312,3 +312,10 @@ a:hover > .btn-cta {
     transform: none;
   }
 }
+
+/* Logo wordmark */
+.logo-name {
+  font-family: "Archivo Black", "Inter Tight Variable", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
