@@ -4,7 +4,7 @@ import { and, eq, gte, lte, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { addDays, edmontonToday, formatDate, startOfWeek } from "@/lib/dates";
-import { formatMoney, formatPct, loadedLabourRate } from "@/lib/money";
+import { formatMoney, formatPct, loadedLabourRate, truckRates } from "@/lib/money";
 import { SERVICES } from "@/lib/services";
 
 export const metadata = { title: "Job numbers" };
@@ -24,6 +24,7 @@ interface Row {
   jobs: number;
   revenue: number;
   labour: number;
+  truck: number;
   direct: number;
   margin: number;
   hours: number;
@@ -45,24 +46,31 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
   // however many completed jobs the range holds. Sums of numeric columns come
   // back from postgres-js as strings.
   const b = schema.bookings;
+  const rate = loadedLabourRate();
+  const truck = truckRates();
+  const truckFixed = truck.base + truck.waiver;
+  const truckPerKm = truck.perKm + truck.fuelPerKm;
   const groups = await getDb()
     .select({
       slug: b.serviceSlug,
       jobs: sql<number>`count(*)::int`,
       revenue: sql<string>`coalesce(sum(coalesce(${b.finalPrice}, ${b.quotedPrice}, 0)), 0)`,
       hours: sql<string>`coalesce(sum(coalesce(${b.labourHours}, 0)), 0)`,
+      // Same rules as jobNumbers(): paid amount if entered, else hours × rate;
+      // receipt amount if entered, else an estimate from kilometres.
+      labour: sql<string>`coalesce(sum(coalesce(${b.contractorPay}, coalesce(${b.labourHours}, 0) * ${rate}::numeric)), 0)`,
+      truck: sql<string>`coalesce(sum(coalesce(${b.truckCost}, case when ${b.kmDriven} > 0 then ${truckFixed}::numeric + ${b.kmDriven} * ${truckPerKm}::numeric else 0 end)), 0)`,
       direct: sql<string>`coalesce(sum(coalesce(${b.directCosts}, 0)), 0)`,
-      missing: sql<number>`(count(*) filter (where ${b.labourHours} is null or (${b.finalPrice} is null and ${b.quotedPrice} is null)))::int`,
+      missing: sql<number>`(count(*) filter (where (${b.labourHours} is null and ${b.contractorPay} is null) or (${b.finalPrice} is null and ${b.quotedPrice} is null)))::int`,
     })
     .from(b)
     .where(and(eq(b.status, "completed"), gte(jobDate, start), lte(jobDate, end)))
     .groupBy(b.serviceSlug);
 
-  const rate = loadedLabourRate();
   const byService = new Map<string, Row>(
     SERVICES.map((s) => [
       s.slug,
-      { slug: s.slug, name: s.name, target: s.targetMargin, jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0, hours: 0 },
+      { slug: s.slug, name: s.name, target: s.targetMargin, jobs: 0, revenue: 0, labour: 0, truck: 0, direct: 0, margin: 0, hours: 0 },
     ]),
   );
   let missingNumbers = 0;
@@ -75,8 +83,9 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
     row.revenue = Number(g.revenue);
     row.hours = Number(g.hours);
     row.direct = Number(g.direct);
-    row.labour = row.hours * rate;
-    row.margin = row.revenue - row.labour - row.direct;
+    row.labour = Number(g.labour);
+    row.truck = Number(g.truck);
+    row.margin = row.revenue - row.labour - row.truck - row.direct;
   }
   const table = [...byService.values()].filter((r) => r.jobs > 0).sort((a, b) => b.revenue - a.revenue);
   const total = table.reduce(
@@ -84,10 +93,11 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
       jobs: acc.jobs + r.jobs,
       revenue: acc.revenue + r.revenue,
       labour: acc.labour + r.labour,
+      truck: acc.truck + r.truck,
       direct: acc.direct + r.direct,
       margin: acc.margin + r.margin,
     }),
-    { jobs: 0, revenue: 0, labour: 0, direct: 0, margin: 0 },
+    { jobs: 0, revenue: 0, labour: 0, truck: 0, direct: 0, margin: 0 },
   );
 
   const prevWeek = addDays(startOfWeek(requested), -7);
@@ -137,7 +147,7 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
 
       {missingNumbers > 0 ? (
         <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-600">
-          {missingNumbers} completed job{missingNumbers === 1 ? " is" : "s are"} missing a price or labour hours, so margins here are overstated.
+          {missingNumbers} completed job{missingNumbers === 1 ? " is" : "s are"} missing a price or what labour cost, so margins here are overstated.
         </p>
       ) : null}
 
@@ -151,7 +161,8 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
               <th className="px-4 py-3 font-semibold">Revenue / job</th>
               <th className="px-4 py-3 font-semibold">Hours / job</th>
               <th className="px-4 py-3 font-semibold">Labour</th>
-              <th className="px-4 py-3 font-semibold">Direct costs</th>
+              <th className="px-4 py-3 font-semibold">Truck</th>
+              <th className="px-4 py-3 font-semibold">Other costs</th>
               <th className="px-4 py-3 font-semibold">Margin</th>
               <th className="px-4 py-3 font-semibold">Margin %</th>
               <th className="px-4 py-3 font-semibold">Target</th>
@@ -160,7 +171,7 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
           <tbody className="divide-y divide-line">
             {table.length === 0 ? (
               <tr>
-                <td colSpan={10} className="px-4 py-10 text-center text-muted">
+                <td colSpan={11} className="px-4 py-10 text-center text-muted">
                   No completed jobs in this period.
                 </td>
               </tr>
@@ -176,6 +187,7 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
                     <td className="px-4 py-3">{formatMoney(r.revenue / r.jobs)}</td>
                     <td className="px-4 py-3">{(r.hours / r.jobs).toFixed(1)}</td>
                     <td className="px-4 py-3">{formatMoney(r.labour)}</td>
+                    <td className="px-4 py-3">{formatMoney(r.truck)}</td>
                     <td className="px-4 py-3">{formatMoney(r.direct)}</td>
                     <td className="px-4 py-3">{formatMoney(r.margin)}</td>
                     <td className={`px-4 py-3 font-semibold ${below ? "text-danger" : "text-river-800"}`}>
@@ -190,7 +202,7 @@ async function Numbers({ searchParams }: { searchParams: PageProps<"/admin/numbe
         </table>
       </div>
       <p className="mt-3 text-xs text-muted">
-        Labour is costed at ${rate.toFixed(2)} per hour (wage plus employer costs). Margins in red are below the service&apos;s target: raise the price or cut hours per job.
+        Labour is what was paid to contractors when entered, otherwise hours at ${rate.toFixed(2)}. Truck is the receipt amount when entered, otherwise an estimate from kilometres. Margins in red are below the service&apos;s target: raise the price or cut hours per job.
       </p>
     </>
   );

@@ -30,6 +30,20 @@ export const timeWindow = pgEnum("time_window", [
   "flexible",
 ]);
 
+export const placeKind = pgEnum("place_kind", ["truck_depot", "dump"]);
+
+/** Places a job's truck route runs through: where the truck is picked up and returned, and where loads are dumped. */
+export const places = pgTable("places", {
+  id: serial("id").primaryKey(),
+  kind: placeKind("kind").notNull(),
+  name: text("name").notNull(),
+  address: text("address").notNull(),
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const crews = pgTable("crews", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -79,6 +93,20 @@ export const bookings = pgTable(
     labourHours: numeric("labour_hours", { precision: 6, scale: 2 }),
     directCosts: numeric("direct_costs", { precision: 10, scale: 2 }),
 
+    // Truck route and what the job really cost.
+    truckDepotId: integer("truck_depot_id").references(() => places.id, {
+      onDelete: "set null",
+    }),
+    dumpId: integer("dump_id").references(() => places.id, {
+      onDelete: "set null",
+    }),
+    // Depot, to the customer, to the dump, back to the depot.
+    kmDriven: numeric("km_driven", { precision: 7, scale: 1 }),
+    // From the rental receipt. When blank, it is estimated from the kilometres.
+    truckCost: numeric("truck_cost", { precision: 10, scale: 2 }),
+    // Total paid to contractors for this job. When blank, hours × the labour rate is used.
+    contractorPay: numeric("contractor_pay", { precision: 10, scale: 2 }),
+
     internalNotes: text("internal_notes"),
 
     createdAt: timestamp("created_at", { withTimezone: true })
@@ -106,6 +134,9 @@ export const bookings = pgTable(
     check("bookings_final_price_nonneg", sql`${t.finalPrice} >= 0`),
     check("bookings_labour_hours_nonneg", sql`${t.labourHours} >= 0`),
     check("bookings_direct_costs_nonneg", sql`${t.directCosts} >= 0`),
+    check("bookings_km_driven_nonneg", sql`${t.kmDriven} >= 0`),
+    check("bookings_truck_cost_nonneg", sql`${t.truckCost} >= 0`),
+    check("bookings_contractor_pay_nonneg", sql`${t.contractorPay} >= 0`),
     check(
       "bookings_business_name_present",
       sql`not ${t.isBusiness} or ${t.businessName} is not null`,
@@ -140,6 +171,8 @@ export const bookingEvents = pgTable(
 export type Booking = typeof bookings.$inferSelect;
 export type NewBooking = typeof bookings.$inferInsert;
 export type BookingEvent = typeof bookingEvents.$inferSelect;
+export type Place = typeof places.$inferSelect;
+export type PlaceKind = (typeof placeKind.enumValues)[number];
 export type Crew = typeof crews.$inferSelect;
 export type BookingStatus = (typeof bookingStatus.enumValues)[number];
 export type TimeWindow = (typeof timeWindow.enumValues)[number];

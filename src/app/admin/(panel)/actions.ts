@@ -20,6 +20,18 @@ const hours = z
   .refine((v) => v === "" || (/^\d+(\.\d{1,2})?$/.test(v) && Number(v) < 1000), "Enter hours like 3 or 2.5")
   .transform((v) => (v === "" ? null : v));
 
+const km = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || (/^\d+(\.\d)?$/.test(v) && Number(v) < 10_000), "Enter kilometres like 42 or 42.5")
+  .transform((v) => (v === "" ? null : v));
+
+const placeId = (message: string) =>
+  z
+    .string()
+    .transform((v) => (v === "" ? null : Number(v)))
+    .refine((v) => v === null || (Number.isInteger(v) && v > 0), message);
+
 const updateSchema = z.object({
   status: z.string().refine(isStatus, "Unknown status"),
   crewId: z
@@ -34,6 +46,11 @@ const updateSchema = z.object({
   finalPrice: money,
   labourHours: hours,
   directCosts: money,
+  truckDepotId: placeId("Unknown truck location"),
+  dumpId: placeId("Unknown dump"),
+  kmDriven: km,
+  truckCost: money,
+  contractorPay: money,
   internalNotes: z.string().max(5000).transform((v) => (v.trim() === "" ? null : v.trim())),
 });
 
@@ -57,6 +74,11 @@ export async function updateBooking(
     finalPrice: get("finalPrice"),
     labourHours: get("labourHours"),
     directCosts: get("directCosts"),
+    truckDepotId: get("truckDepotId"),
+    dumpId: get("dumpId"),
+    kmDriven: get("kmDriven"),
+    truckCost: get("truckCost"),
+    contractorPay: get("contractorPay"),
     internalNotes: get("internalNotes"),
   });
   if (!parsed.success) {
@@ -76,6 +98,11 @@ export async function updateBooking(
       finalPrice: data.finalPrice,
       labourHours: data.labourHours,
       directCosts: data.directCosts,
+      truckDepotId: data.truckDepotId,
+      dumpId: data.dumpId,
+      kmDriven: data.kmDriven,
+      truckCost: data.truckCost,
+      contractorPay: data.contractorPay,
       internalNotes: data.internalNotes,
       updatedAt: sql`now()`,
       completedAt:
@@ -120,5 +147,39 @@ export async function toggleCrew(crewId: number): Promise<void> {
     .update(schema.crews)
     .set({ active: sql`not ${schema.crews.active}` })
     .where(eq(schema.crews.id, crewId));
+  revalidatePath("/admin", "layout");
+}
+
+const placeSchema = z.object({
+  kind: z.enum(["truck_depot", "dump"]),
+  name: z.string().trim().min(2, "Enter a name").max(80),
+  address: z.string().trim().min(5, "Enter the street address").max(200),
+});
+
+export interface PlaceState {
+  error: string;
+}
+
+export async function createPlace(_prev: PlaceState, formData: FormData): Promise<PlaceState> {
+  await requireAdmin();
+  const parsed = placeSchema.safeParse({
+    kind: String(formData.get("kind") ?? ""),
+    name: String(formData.get("name") ?? ""),
+    address: String(formData.get("address") ?? ""),
+  });
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Check the fields." };
+  }
+  await getDb().insert(schema.places).values(parsed.data);
+  revalidatePath("/admin", "layout");
+  return { error: "" };
+}
+
+export async function togglePlace(placeId: number): Promise<void> {
+  await requireAdmin();
+  await getDb()
+    .update(schema.places)
+    .set({ active: sql`not ${schema.places.active}` })
+    .where(eq(schema.places.id, placeId));
   revalidatePath("/admin", "layout");
 }

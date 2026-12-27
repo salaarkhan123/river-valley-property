@@ -2,13 +2,23 @@
 
 import { submitWithoutReset } from "@/lib/submit";
 import { useActionState } from "react";
-import type { Booking, Crew } from "@/db/schema";
+import type { Booking, Crew, Place } from "@/db/schema";
 import { STATUS_LABEL, STATUS_ORDER } from "@/lib/status";
 import { updateBooking, type UpdateState } from "../../actions";
 
 const initial: UpdateState = { ok: false, error: "" };
 
-export function UpdateBookingForm({ booking, crews }: { booking: Booking; crews: Crew[] }) {
+export function UpdateBookingForm({
+  booking,
+  crews,
+  places,
+}: {
+  booking: Booking;
+  crews: Crew[];
+  places: Place[];
+}) {
+  const depots = places.filter((p) => p.kind === "truck_depot" && (p.active || p.id === booking.truckDepotId));
+  const dumps = places.filter((p) => p.kind === "dump" && (p.active || p.id === booking.dumpId));
   const action = updateBooking.bind(null, booking.id);
   const [state, formAction, pending] = useActionState(action, initial);
 
@@ -60,9 +70,68 @@ export function UpdateBookingForm({ booking, crews }: { booking: Booking; crews:
       <div className="grid gap-4 sm:grid-cols-2">
         <MoneyField name="quotedPrice" label="Quoted price ($)" value={booking.quotedPrice} />
         <MoneyField name="finalPrice" label="Final price ($)" value={booking.finalPrice} hint="Leave blank to use the quote" />
-        <MoneyField name="labourHours" label="Labour hours (all crew)" value={booking.labourHours} hint="e.g. 2 people × 1.5 h = 3" />
-        <MoneyField name="directCosts" label="Direct costs ($)" value={booking.directCosts} hint="Dump fees, supplies, fuel" />
       </div>
+
+      <fieldset className="rounded-lg border border-line p-4">
+        <legend className="px-1 text-sm font-semibold">Truck route</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="truckDepotId" className="text-sm font-semibold">
+              Truck pickup and return
+            </label>
+            <select id="truckDepotId" name="truckDepotId" defaultValue={booking.truckDepotId ?? ""} className="input mt-1.5">
+              <option value="">Not set</option>
+              {depots.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="dumpId" className="text-sm font-semibold">
+              Dump
+            </label>
+            <select id="dumpId" name="dumpId" defaultValue={booking.dumpId ?? ""} className="input mt-1.5">
+              <option value="">None</option>
+              {dumps.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <MoneyField
+            name="kmDriven"
+            label="Kilometres driven"
+            value={booking.kmDriven}
+            hint="Pickup, customer, dump, back to return. From the route check or the odometer."
+          />
+          <MoneyField
+            name="truckCost"
+            label="Truck cost ($)"
+            value={booking.truckCost}
+            hint="From the rental receipt. Leave blank to estimate from the kilometres."
+          />
+        </div>
+        {places.length === 0 ? (
+          <p className="mt-3 text-xs text-muted">Add truck and dump locations under Locations to pick them here.</p>
+        ) : null}
+      </fieldset>
+
+      <fieldset className="rounded-lg border border-line p-4">
+        <legend className="px-1 text-sm font-semibold">Labour and other costs</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <MoneyField
+            name="contractorPay"
+            label="Paid to contractors ($)"
+            value={booking.contractorPay}
+            hint="Total paid out for this job. Leave blank to use hours × the labour rate."
+          />
+          <MoneyField name="labourHours" label="Labour hours (all crew)" value={booking.labourHours} hint="e.g. 2 people × 1.5 h = 3" />
+          <MoneyField name="directCosts" label="Other costs ($)" value={booking.directCosts} hint="Dump fees and supplies. Not the truck." />
+        </div>
+      </fieldset>
 
       <div>
         <label htmlFor="internalNotes" className="text-sm font-semibold">

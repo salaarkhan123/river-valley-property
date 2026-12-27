@@ -6,7 +6,7 @@ import { StatusBadge } from "@/components/admin/StatusBadge";
 import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { formatDate } from "@/lib/dates";
-import { formatMoney, formatPct, jobNumbers, loadedLabourRate } from "@/lib/money";
+import { estimateTruckCost, formatMoney, formatPct, jobNumbers, loadedLabourRate, toNumber } from "@/lib/money";
 import { getService, TIME_WINDOWS } from "@/lib/services";
 import { STATUS_LABEL } from "@/lib/status";
 import { UpdateBookingForm } from "./UpdateBookingForm";
@@ -22,8 +22,9 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
   const db = getDb();
   const [booking] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, id)).limit(1);
   if (!booking) notFound();
-  const [crews, events] = await Promise.all([
+  const [crews, places, events] = await Promise.all([
     db.select().from(schema.crews).orderBy(asc(schema.crews.name)),
+    db.select().from(schema.places).orderBy(asc(schema.places.name)),
     db
       .select()
       .from(schema.bookingEvents)
@@ -41,6 +42,18 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
   const n = jobNumbers(booking, rate);
   const windowLabel = TIME_WINDOWS.find((w) => w.value === booking.timeWindow)?.label ?? booking.timeWindow;
   const target = service?.targetMargin;
+
+  // Route check: one Google Maps link per truck location, so the shortest loop is easy to spot.
+  const customerStop = `${booking.address}, ${booking.city}, AB`;
+  const dump = places.find((p) => p.id === booking.dumpId) ?? null;
+  const routes = places
+    .filter((p) => p.kind === "truck_depot" && (p.active || p.id === booking.truckDepotId))
+    .map((depot) => {
+      const stops = dump ? `${customerStop}|${dump.address}` : customerStop;
+      const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(depot.address)}&destination=${encodeURIComponent(depot.address)}&waypoints=${encodeURIComponent(stops)}&travelmode=driving`;
+      return { depot, url };
+    });
+  const km = toNumber(booking.kmDriven);
 
   return (
     <div className="space-y-8">
@@ -108,11 +121,20 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
                 <dd>{formatMoney(n.revenue)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted">Labour ({booking.labourHours ?? 0} h × ${rate.toFixed(2)})</dt>
+                <dt className="text-muted">
+                  {n.labourIsPaid ? "Paid to contractors" : `Labour (${booking.labourHours ?? 0} h × $${rate.toFixed(2)})`}
+                </dt>
                 <dd>−{formatMoney(n.labourCost)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted">Dump fees, supplies, fuel</dt>
+                <dt className="text-muted">
+                  Truck{km !== null ? ` (${km} km)` : ""}
+                  {n.truckIsEstimate ? ", estimated" : ""}
+                </dt>
+                <dd>−{formatMoney(n.truckCost)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-muted">Dump fees and supplies</dt>
                 <dd>−{formatMoney(n.directCosts)}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-2 font-semibold">
@@ -126,11 +148,47 @@ async function BookingDetail({ params }: { params: PageProps<"/admin/bookings/[i
               ) : null}
             </dl>
           </div>
+
+          <div className="rounded-xl border border-line bg-white p-5 text-sm">
+            <h2 className="font-semibold">Route check</h2>
+            {routes.length === 0 ? (
+              <p className="mt-3 text-muted">
+                Add your truck pickup locations under{" "}
+                <a className="text-river-800 hover:underline" href="/admin/places">
+                  Locations
+                </a>{" "}
+                to compare routes here.
+              </p>
+            ) : (
+              <>
+                <p className="mt-3 text-muted">
+                  Each link opens the full loop in Google Maps: truck pickup, customer{dump ? `, ${dump.name}` : ""}, back
+                  to return. Pick the shortest, then enter its kilometres under Truck route.
+                </p>
+                <ul className="mt-3 space-y-1.5">
+                  {routes.map(({ depot, url }) => (
+                    <li key={depot.id}>
+                      <a className="text-river-800 hover:underline" href={url} target="_blank" rel="noreferrer">
+                        From {depot.name}
+                      </a>
+                      {depot.id === booking.truckDepotId ? <span className="text-muted"> (selected)</span> : null}
+                    </li>
+                  ))}
+                </ul>
+                {!dump ? <p className="mt-3 text-xs text-muted">Choose a dump on the job to include it in the route.</p> : null}
+                {km !== null && km > 0 ? (
+                  <p className="mt-3 text-xs text-muted">
+                    Rental estimate for {km} km: {formatMoney(estimateTruckCost(km))} (base, waiver, kilometres and fuel).
+                  </p>
+                ) : null}
+              </>
+            )}
+          </div>
         </section>
 
         <section className="rounded-xl border border-line bg-white p-5">
           <h2 className="font-semibold">Manage job</h2>
-          <UpdateBookingForm booking={booking} crews={crews} />
+          <UpdateBookingForm booking={booking} crews={crews} places={places} />
         </section>
 
         {events.length > 0 && (
