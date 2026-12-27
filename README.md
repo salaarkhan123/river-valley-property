@@ -87,3 +87,13 @@ The admin lists and reports are indexed and paged, so they stay fast into the hu
 | `npm run db:generate` | Create a migration from schema changes |
 | `npm run db:migrate` | Apply migrations |
 | `npm run hash-password -- "pw"` | Make the admin password hash |
+
+## Workers and their documents
+
+- `workers` holds contact details, role, pay terms and crew for each person who works jobs.
+- `worker_documents` is one row per uploaded document (criminal record check, signed agreement, other) with its review status.
+- `worker_document_files` holds the file bytes, apart from the record so lists never load them. Files are limited to 4 MB and to PDF, JPG, PNG or WebP, checked by content.
+- Each worker has a private upload link (`/upload/<token>`). It lets them send documents and nothing else. Making a new link, or marking the worker inactive, turns the old link off.
+- Files are served only through `/admin/workers/documents/<id>`, which requires an admin session and is never cached.
+- Deleting a document deletes its file. Deleting a worker deletes all of their documents and files. "Delete file, keep record" removes the file and keeps the date and decision.
+- To move files to object storage later, change `src/lib/worker-files.ts` and the document route; nothing else reads the bytes.

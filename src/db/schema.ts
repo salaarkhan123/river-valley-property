@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   date,
   index,
   integer,
@@ -168,6 +169,85 @@ export const bookingEvents = pgTable(
   (t) => [index("booking_events_booking_idx").on(t.bookingId, t.createdAt)],
 );
 
+const bytea = customType<{ data: Buffer }>({
+  dataType() {
+    return "bytea";
+  },
+});
+
+export const workerDocumentKind = pgEnum("worker_document_kind", ["background_check", "agreement", "other"]);
+export const workerDocumentStatus = pgEnum("worker_document_status", ["pending", "accepted", "rejected"]);
+
+/** People who do the work: contractors and staff. A crew is a group of them. */
+export const workers = pgTable(
+  "workers",
+  {
+    id: serial("id").primaryKey(),
+    name: text("name").notNull(),
+    phone: text("phone"),
+    email: text("email"),
+    role: text("role"),
+    payTerms: text("pay_terms"),
+    crewId: integer("crew_id").references(() => crews.id, { onDelete: "set null" }),
+    active: boolean("active").notNull().default(true),
+    startDate: date("start_date"),
+    notes: text("notes"),
+    /** Secret in the worker's private upload link. Replaced to cancel an old link. */
+    uploadToken: uuid("upload_token").notNull().defaultRandom().unique(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("workers_active_name_idx").on(t.active, t.name),
+    index("workers_crew_idx").on(t.crewId),
+    check("workers_name_present", sql`length(trim(${t.name})) > 0`),
+  ],
+);
+
+/**
+ * One uploaded document per row. The record (what it was, when, the decision)
+ * outlives the file: the file can be removed once reviewed and the record kept.
+ */
+export const workerDocuments = pgTable(
+  "worker_documents",
+  {
+    id: serial("id").primaryKey(),
+    workerId: integer("worker_id")
+      .notNull()
+      .references(() => workers.id, { onDelete: "cascade" }),
+    kind: workerDocumentKind("kind").notNull(),
+    status: workerDocumentStatus("status").notNull().default("pending"),
+    fileName: text("file_name").notNull(),
+    contentType: text("content_type").notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    uploadedBy: text("uploaded_by").notNull(),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    fileRemovedAt: timestamp("file_removed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("worker_documents_worker_idx").on(t.workerId, t.createdAt),
+    index("worker_documents_status_idx").on(t.status),
+    check("worker_documents_size_positive", sql`${t.sizeBytes} > 0`),
+    check("worker_documents_uploaded_by", sql`${t.uploadedBy} in ('worker', 'admin')`),
+  ],
+);
+
+/**
+ * The file bytes, kept apart from the record so lists never load them.
+ * Deleting the document or the worker deletes the file with it.
+ */
+export const workerDocumentFiles = pgTable("worker_document_files", {
+  documentId: integer("document_id")
+    .primaryKey()
+    .references(() => workerDocuments.id, { onDelete: "cascade" }),
+  data: bytea("data").notNull(),
+});
+
+export type Worker = typeof workers.$inferSelect;
+export type WorkerDocument = typeof workerDocuments.$inferSelect;
+export type WorkerDocumentKind = (typeof workerDocumentKind.enumValues)[number];
+export type WorkerDocumentStatus = (typeof workerDocumentStatus.enumValues)[number];
 export type Booking = typeof bookings.$inferSelect;
 export type NewBooking = typeof bookings.$inferInsert;
 export type BookingEvent = typeof bookingEvents.$inferSelect;

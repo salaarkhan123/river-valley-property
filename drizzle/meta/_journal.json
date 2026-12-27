@@ -29,6 +29,13 @@
       "when": 1798336671097,
       "tag": "0003_truck_route_costs",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798339269947,
+      "tag": "0004_workers",
+      "breakpoints": true
     }
   ]
 }
