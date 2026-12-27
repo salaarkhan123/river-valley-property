@@ -6,8 +6,8 @@ import { Logo } from "./Logo";
 
 const LINKS = [
   ["Services", "/services"],
+  ["Turnovers", "/#turnovers"],
   ["How it works", "/#how"],
-  ["For business", "/#business"],
 ] as const;
 
 export function SiteHeader({ phone }: { phone?: string }) {

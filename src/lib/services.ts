@@ -19,7 +19,7 @@ export interface Service {
   short: string;
   description: string;
   includes: string[];
-  /** Price label shown on the site. Every job is quoted, so this is "Free quote". */
+  /** Starting price shown on the site, e.g. "From $179". The exact price is always quoted. */
   priceFrom: string;
   priceNote: string;
   /** Months the service runs, 1 = January. Empty = all year. */
@@ -47,9 +47,8 @@ export const SERVICES: Service[] = [
       "Donation and recycling drop-offs",
       "Sweep-up after loading",
     ],
-    priceFrom: "Free quote",
-    priceNote:
-      "Priced by the trailer space you fill. Text a photo for a quick answer.",
+    priceFrom: "From $179",
+    priceNote: "Quarter load. Single items from $99.",
     months: [],
     sizeOptions: [
       "Single item",
@@ -78,8 +77,8 @@ export const SERVICES: Service[] = [
       "Furniture disassembly on request",
       "Junk haul-away as an add-on",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by the hour for two movers.",
+    priceFrom: "$90/hr",
+    priceNote: "Two movers, two-hour minimum.",
     months: [],
     sizeOptions: [
       "Studio or 1-bedroom",
@@ -107,7 +106,7 @@ export const SERVICES: Service[] = [
       "Exam rooms disinfected",
       "One point of contact",
     ],
-    priceFrom: "Free quote",
+    priceFrom: "Custom quote",
     priceNote: "Priced by floor area and how often we come.",
     months: [],
     sizeOptions: [
@@ -136,8 +135,8 @@ export const SERVICES: Service[] = [
       "Photo checklist for every room",
       "Junk removal or carpet shampoo as add-ons",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by the size of the unit.",
+    priceFrom: "From $300",
+    priceNote: "One-bedroom unit. Larger homes quoted by size.",
     months: [],
     sizeOptions: [
       "Studio or 1-bedroom",
@@ -164,8 +163,8 @@ export const SERVICES: Service[] = [
       "Oil stain treatment",
       "Windows and walkways rinsed",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by the surface and its size.",
+    priceFrom: "From $120",
+    priceNote: "Driveways. House exteriors from $250.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Driveway",
@@ -193,8 +192,8 @@ export const SERVICES: Service[] = [
       "Same day each week",
       "Spring and fall cleanups",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by lot size, per cut or per month.",
+    priceFrom: "From $45/cut",
+    priceNote: "Standard city lot, weekly plan.",
     months: [5, 6, 7, 8, 9],
     sizeOptions: [
       "Weekly plan",
@@ -221,8 +220,8 @@ export const SERVICES: Service[] = [
       "Gutters cleared and downspouts flushed",
       "Before and after photos",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by window count and roofline.",
+    priceFrom: "From $130",
+    priceNote: "Windows. Gutters from $100.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: [
       "Windows, exterior",
@@ -248,8 +247,8 @@ export const SERVICES: Service[] = [
       "Floor power wash",
       "Shelving reorganized on request",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by garage size and how much goes.",
+    priceFrom: "From $350",
+    priceNote: "Single garage with a half load of junk.",
     months: [4, 5, 6, 7, 8, 9, 10],
     sizeOptions: ["Single garage", "Double garage", "Triple or oversized"],
     sizeLabel: "Garage size",
@@ -270,8 +269,8 @@ export const SERVICES: Service[] = [
       "Ice melt on walkways",
       "Photo after each visit",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced per month by driveway and walks.",
+    priceFrom: "From $200/month",
+    priceNote: "Standard driveway and walks.",
     months: [11, 12, 1, 2, 3],
     sizeOptions: [
       "Sidewalks only",
@@ -297,8 +296,8 @@ export const SERVICES: Service[] = [
       "Repairs during the season",
       "January takedown and storage",
     ],
-    priceFrom: "Free quote",
-    priceNote: "Priced by roofline. Takedown included.",
+    priceFrom: "From $450",
+    priceNote: "Standard roofline. Takedown included.",
     months: [9, 10, 11, 12, 1],
     sizeOptions: [
       "Bungalow roofline",

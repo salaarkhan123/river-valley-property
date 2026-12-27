@@ -31,7 +31,7 @@ export default function ServicesPage() {
               <th scope="col" className="hidden px-6 py-3.5 font-semibold md:table-cell">Season</th>
               <th scope="col" className="px-3 py-3.5 font-semibold sm:px-6">
                 <span className="md:hidden">From</span>
-                <span className="hidden md:inline">Price</span>
+                <span className="hidden md:inline">Starting price</span>
               </th>
               <th scope="col" className="px-4 py-3.5 sm:px-6">
                 <span className="sr-only">Book</span>

@@ -6,7 +6,7 @@ export function SiteFooter({ phone, email }: { phone?: string; email?: string })
     <footer className="mt-auto bg-band text-[13px] text-mute">
       <div className="mx-auto max-w-[1080px] px-6 py-10">
         <p className="border-b border-rule pb-4">
-          Every job is quoted free. Your price is confirmed before any work starts.
+          Prices shown are starting points. Your exact price is quoted free and confirmed before any work starts.
         </p>
         <div className="grid grid-cols-2 gap-8 py-8 md:grid-cols-5">
           {SERVICE_GROUPS.map((group) => (
